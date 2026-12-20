@@ -16,3 +16,7 @@ For documentation changes, check both banner themes and follow all changed links
 Never upload firmware archives, partition dumps, proprietary apps, signing keys or raw logs. Remove account details, device identifiers, phone numbers, paths containing personal names and location information from evidence. Report security concerns privately using the [security guidance](SECURITY.md).
 
 A passing source check does not establish bootability. Changes to the boot chain, encryption, policy, thermal controls or installer need separate technical review and physical evidence before release. Preserve existing attribution and identify the licence of any new dependency.
+
+## Issue triage and release evidence
+
+Use the repository's bug/feature forms and pull request template. Follow the [maintainer guide](docs/MAINTAINER_GUIDE.md) for review and the [release checklist](docs/RELEASE_CHECKLIST.md) for candidate-specific gates. Never claim unrun physical tests or report unverified adoption.
