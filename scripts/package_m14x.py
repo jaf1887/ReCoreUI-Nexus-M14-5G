@@ -1,5 +1,6 @@
 """Create a local DZI1 development ZIP only after the stock module ABI check."""
 import gzip
+import json
 import hashlib
 from pathlib import Path
 import subprocess
@@ -56,13 +57,24 @@ def package(work, stock, output):
     if not {"LICENSE", "META-INF/com/google/android/update-binary", "tools/ak3-core.sh",
             "tools/magiskboot", "tools/busybox"} <= files.keys():
         raise ValueError("missing AnyKernel3 files")
-    write_package(files, output)
+    config = (work/"out/.config").read_bytes().splitlines()
+    bbr = b"CONFIG_TCP_CONG_BBR=y" in config
+    if bbr and b'CONFIG_DEFAULT_TCP_CONG="cubic"' not in config:
+        raise ValueError("BBR profile must retain CUBIC as default")
+    report.update(image_sha256=hashlib.sha256(data).hexdigest(), bbr_available=bbr,
+                  source=SOURCE, bakasu=RC3, anykernel=AK3)
+    write_package(files, output, bbr)
+    evidence = output/"DZI1-module-report.json"
+    evidence.write_bytes((json.dumps(report, indent=2, sort_keys=True)+"\n").encode())
+    with (output/"SHA256SUMS").open("a") as sums:
+        sums.write(hashlib.sha256(evidence.read_bytes()).hexdigest()+"  "+evidence.name+"\n")
     print(report)
 
 
-def write_package(files, output):
+def write_package(files, output, bbr=False):
     output.mkdir(parents=True, exist_ok=False)
-    archive = output/"Nexus-M14x-DZI1-5.15.211-rc3-r2-development.zip"
+    suffix = "-bbr" if bbr else ""
+    archive = output/f"Nexus-M14x-DZI1-5.15.211-rc3-r2{suffix}-development.zip"
     with ZipFile(archive, "x") as z:
         for path, payload in sorted(files.items()):
             info = ZipInfo(path)

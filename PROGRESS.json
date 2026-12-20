@@ -100,5 +100,13 @@
     "installer_simulation": "passed",
     "physical_boot_verified": false,
     "image_sha256": "f1bd64bb0b1caa0bd173721d022729bbdf5521839c83e54f10ad5dbb6d451c34"
+  },
+  "project24_review": {
+    "run": 129,
+    "comparison_run": 50604602719,
+    "optional_bbr": "source only, unbuilt",
+    "stock_tcp_default": "cubic",
+    "module_report": true,
+    "device_verified": false
   }
 }

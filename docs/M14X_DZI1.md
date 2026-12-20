@@ -62,6 +62,21 @@ physical boot, recovery, manager pairing or charging safety evidence.
 Binary F alone does not identify DZI1. A wrong boot image can prevent
 startup and cause data loss. Keep the stock boot chain and backups.
 
+## Project24 comparison and optional TCP profile
+
+[Project24 run 129](https://github.com/MrPankaj24/Project-24/actions/runs/50577283066)
+packages separate modules and targets Lineage 24.0. Its module_layout CRC
+0xedfc7a5c differs from stock DZI1 (0x0222dd63). Never mix its modules
+or Image with this build. The daily comparison runs on the default branch.
+
+For a development build with the pinned kernel's native BBR available,
+prefix the build command with `M14X_TCP_PROFILE=bbr`. This keeps CUBIC as
+the default. It does not include the Project24 BBRv3 patch. Omit the
+variable for the standard profile. Switching profiles regenerates the
+configuration. Full source packaging emits DZI1-module-report.json
+and includes its digest in SHA256SUMS. No vendor modules are replaced.
+The experimental profile requires a fresh ABI check and device testing.
+
 ## DZI1 development revision 2
 
 Do not flash the checked Project24 ZIP on M146BXXSFDZI1. Its module_layout

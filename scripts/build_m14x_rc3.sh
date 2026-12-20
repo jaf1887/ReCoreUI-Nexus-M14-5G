@@ -18,13 +18,26 @@ export KBUILD_BUILD_USER=jaf1887 KBUILD_BUILD_HOST=m14x
 export CCACHE_DIR="${CCACHE_DIR:-$PWD/cache}"
 export ARCH=arm64 LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabihf-
 build() { make -C samsung O="$PWD/out" CC="ccache clang" -j8 "$@"; }
-if [[ ! -f out/.configured-rc3 ]]; then
+profile=${M14X_TCP_PROFILE:-standard}
+case "$profile" in
+  standard|bbr) ;;
+  *) echo "M14X_TCP_PROFILE must be standard or bbr" >&2; exit 2 ;;
+esac
+if [[ ! -f out/.configured-rc3 || ! -f out/.config || "$(cat out/.configured-rc3)" != "$profile" ]]; then
   build m14x_defconfig
   samsung/scripts/config --file out/.config --disable LOCALVERSION_AUTO --set-str LOCALVERSION '@jaf1887' --enable KSU --enable KSU_TRACEPOINT_HOOK --disable KSU_SUSFS --disable KSU_DISABLE_POLICY --disable KSU_DEBUG --disable KSU_MULTI_MANAGER_SUPPORT --enable SECURITY_SELINUX
+  if [[ "$profile" == bbr ]]; then
+    samsung/scripts/config --file out/.config --enable TCP_CONG_ADVANCED --enable TCP_CONG_CUBIC --enable TCP_CONG_BBR --enable DEFAULT_CUBIC
+  fi
   build olddefconfig
   for item in CONFIG_ARM64 CONFIG_MODULES CONFIG_MODVERSIONS CONFIG_KSU CONFIG_KSU_TRACEPOINT_HOOK CONFIG_CFI_CLANG CONFIG_SECURITY_SELINUX; do
     grep -Fx "$item=y" out/.config
   done
-  touch out/.configured-rc3
+  echo "$profile" > out/.configured-rc3
+fi
+if [[ "$profile" == bbr ]]; then
+  grep -Fx 'CONFIG_TCP_CONG_BBR=y' out/.config
+  grep -Fx 'CONFIG_DEFAULT_TCP_CONG="cubic"' out/.config
+  grep -Fx 'CONFIG_NET_SCH_FQ=y' out/.config
 fi
 build Image modules dtbs

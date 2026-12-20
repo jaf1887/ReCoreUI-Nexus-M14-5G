@@ -68,3 +68,37 @@ class Abi(unittest.TestCase):
         struct.pack_into("<i", image, 80, 1)
         with self.assertRaises(ValueError):
             exports(bytes(image), 64, 88, 2)
+
+
+class ModuleReport(unittest.TestCase):
+    def test_profile_and_report(self):
+        import hashlib
+        import json
+        import package_m14x as pkg
+        from unittest.mock import patch
+
+        def fake_git(repo, *args):
+            if args[0] == "ls-tree":
+                return b"LICENSE\nMETA-INF/com/google/android/update-binary\ntools/ak3-core.sh\ntools/magiskboot\ntools/busybox"
+            return b"fixture"
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pkg, "git", fake_git), \
+                patch.object(pkg, "image_bytes", return_value=b"fixture"), \
+                patch.object(pkg, "audit", return_value={"incompatible": 0}) as audit:
+            root = Path(tmp)
+            (root/"out").mkdir()
+            config = root/"out/.config"
+            config.write_text("CONFIG_TCP_CONG_BBR=y\n")
+            with self.assertRaises(ValueError):
+                pkg.package(root, root, root/"bad")
+            config.write_text('CONFIG_TCP_CONG_BBR=y\nCONFIG_DEFAULT_TCP_CONG="cubic"\n')
+            dest = root/"good"
+            pkg.package(root, root, dest)
+            self.assertTrue(next(dest.glob("*-bbr-development.zip")).is_file())
+            self.assertTrue(json.loads((dest/"DZI1-module-report.json").read_bytes())["bbr_available"])
+            for row in (dest/"SHA256SUMS").read_text().splitlines():
+                digest, name = row.split()
+                self.assertEqual(digest, hashlib.sha256((dest/name).read_bytes()).hexdigest())
+            audit.return_value = {"incompatible": 1}
+            with self.assertRaises(ValueError):
+                pkg.package(root, root, root/"incompatible")
