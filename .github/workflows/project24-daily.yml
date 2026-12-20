@@ -1,0 +1,26 @@
+name: Project24 and Nexus daily kernel comparison
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [9.0-nexus]
+    paths:
+      - .github/workflows/project24-daily.yml
+      - scripts/project24_watch.*
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/project24_watch.py
+            /scripts/project24_watch.json
+      - name: Verify kernel assets and compare reviewed revisions
+        run: python3 -B scripts/project24_watch.py

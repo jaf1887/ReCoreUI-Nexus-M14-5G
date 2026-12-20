@@ -1,0 +1,47 @@
+{
+  "project24": {
+    "module_layout": "0xedfc7a5c",
+    "tag": "P24-m14x-BakaSU-Run129",
+    "published": "2026-12-20T04:10:24Z",
+    "archive": "sha256:6800b6d59c1bafe4cd6df7620021db851d41d991d867b5acf127f5cde6fe06f5",
+    "image": "c570d47bedcad860e3d7f80b6a587048ed4641821085531db6a33308f1d20aa6",
+    "linux": "5.15.211",
+    "device_check": false,
+    "modules": [
+      "sha256:0e9517af5038bd8876be79ab192031a5ff516aa73adcc34606f3818e3b9231a8"
+    ],
+    "managers": [],
+    "MODULES": true,
+    "MODVERSIONS": true,
+    "CFI_CLANG": true,
+    "SECURITY_SELINUX": true,
+    "KSU": true,
+    "TCP_CONG_BBR3": true
+  },
+  "nexus": {
+    "module_layout": "0x222dd63",
+    "tag": "nexus-manager-35307-m14x-dzi1-r2",
+    "published": "2026-12-20T08:48:43Z",
+    "archive": "sha256:1675bd5e4311b6bfbba7937f951a79178632b400457b5582e3e5865095b521a3",
+    "image": "f1bd64bb0b1caa0bd173721d022729bbdf5521839c83e54f10ad5dbb6d451c34",
+    "linux": "5.15.211",
+    "device_check": true,
+    "modules": [],
+    "managers": [
+      "sha256:c21e73b6a367445ae01bba65d69e59a77029a10cf2422a879fcb45445eebc387",
+      "sha256:42c29b6c4686622e6273ce2f08d2a1a74a6b2bc7f535416084ecced49076031c",
+      "sha256:3529bde947d7c7f62567296d0b76aa27cabbb953a1aaeabfeff24efb6a80fc95",
+      "sha256:85a10c6fb27466d481ee5d258f6280e8bd00b73a7a20b2158682c2df138d4f3a",
+      "sha256:dc686d0b4a9d59b59ee3e94a478657ca3081a37d53c548257ea452b0fcbf32d8"
+    ],
+    "MODULES": true,
+    "MODVERSIONS": true,
+    "CFI_CLANG": true,
+    "SECURITY_SELINUX": true,
+    "KSU": true,
+    "TCP_CONG_BBR3": false
+  },
+  "project24_head": "dbd932715aceca859d669e9dbc25f3497f6c7fd3",
+  "kernel_head": "3d087b1a9ec2a7414ef5eaab72c76a90df4fe19c",
+  "workflow": "9e287a693fb0c7ca844bc7d30d6642445630065a"
+}

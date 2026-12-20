@@ -83,5 +83,13 @@
     "status": "Published and verified on GitHub. Firmware remains in development.",
     "default_branch": "9.0-nexus",
     "source_checks": "https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/49320561824"
+  },
+  "project24_watch": {
+    "schedule": "06:23 UTC daily",
+    "reviewed_run": 129,
+    "stock_dzi1_layout": "0x222dd63",
+    "project24_layout": "0xedfc7a5c",
+    "status": "Upstream incompatible. Review changes in Actions before porting.",
+    "physical_boot_verified": false
   }
 }
