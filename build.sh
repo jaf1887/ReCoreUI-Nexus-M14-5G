@@ -17,6 +17,10 @@
 
 set -o pipefail
 case "${1:-}" in
+    --review-revamp)
+        shift
+        exec python3 "$(dirname "$0")/scripts/port9/revamp_review.py" "$@"
+        ;;
     --prepare-port9|--compare-core)
         task=prepare
         [[ "$1" == --compare-core ]] && task=core

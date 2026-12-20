@@ -82,3 +82,7 @@ python3 scripts/port9/native.py "$R/m14-tree" "$R/m14-tree" "$R/verified-apex-f"
 The APEX reader checks the embedded key and AVB payload before unprivileged debugfs extraction. It supports the observed Android runtime, ART and VNDK 33 packaging. It does not establish trust in the APK certificate or mount an APEX. A missing VNDK 33 package requires explicit compatibility review.
 
 The ELF tool uses readelf without executing target binaries. It scans vendor/bin/hw ELF roots and both bitness variants of the two SSRM libraries. It checks candidate providers, ARM class and strong dynamic imports. Missing names or symbols return a nonzero status. It approximates library search paths, including vendor hw directories and shared LLNDK lists. It does not model every linker namespace, load order, runtime dlopen, Java binding, ABI layout or SELinux rule. Verify actual services on hardware.
+
+## Revamp patch compatibility triage
+
+Run `bash build.sh --review-revamp --help` for the read-only USB, SSRM and blur checks. See the [integration review](docs/roadmap/REVAMP_8_5_INTEGRATION.md) for exact inputs, limitations and acceptance tests. These commands neither patch nor package firmware.

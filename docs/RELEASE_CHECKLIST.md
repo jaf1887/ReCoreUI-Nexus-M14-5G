@@ -20,6 +20,7 @@
 - [ ] Verify a safe recovery/restore route and offline backups before any separately authorised device test.
 - [ ] Document real-device boot and hardware tests: storage, display/touch, radio/calls/data, Wi-Fi/Bluetooth, audio, camera, fingerprint, charging and thermal behaviour.
 - [ ] Compare repeated reboot/suspend and sustained-load stability to an appropriate baseline.
+- [ ] Review USB OTG, SSRM, Apktool and blur candidates using the [Revamp acceptance gates](roadmap/REVAMP_8_5_INTEGRATION.md); record exact device and firmware evidence before calling upstream fixes resolved.
 - [ ] Evaluate Ultra and Galaxy AI additions individually after Core passes. Record feature-specific dependencies, actual results and rollback.
 - [ ] Keep fingerprint camera control in the future-feature backlog until independently verified.
 - [ ] Prepare accurate release notes, checksums, known limitations, licence notices and validated recovery guidance.

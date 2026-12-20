@@ -138,9 +138,11 @@ DECOMPILE()
     if [[ "$DEX_MAGIC" == "30343100" ]]; then
 
         # Decompile with --no-src
+        local _DLOG; _DLOG=$(mktemp)
         java -jar "$PREBUILTS/apktool/apktool.jar" d -api "$API" -f -j "$USABLE_THREADS" \
-            -o "$WORK_DIR" -p "$FRAMEWORK_DIR" -t "$SDK" -s "$FILE" > /dev/null 2>&1 || \
-            ERROR_EXIT "Decompile failed"
+            -o "$WORK_DIR" -p "$FRAMEWORK_DIR" -t "$SDK" -s "$FILE" > "$_DLOG" 2>&1 || \
+            { echo "apktool output for $NAME (last 40 lines):"; tail -n 40 "$_DLOG"; rm -f "$_DLOG"; ERROR_EXIT "Decompile failed"; }
+        rm -f "$_DLOG"
 
         # Baksmali each dex parts
         local PART=1
@@ -172,13 +174,32 @@ DECOMPILE()
             [[ "$ITEM" == "$NAME" ]] && IN_LIST="true" && break
         done
 
+        # A patch folder can request resource decoding by holding a ".needs_res" marker, e.g.
+        # recore/<feature>/SecSettings.apk/.needs_res
+        if [[ "$IN_LIST" != "true" ]]; then
+            local _RES_BASE
+            for _RES_BASE in "$PROJECT_DIR" "$OBJECTIVE" "$WORKSPACE/patches"; do
+                [[ -d "$_RES_BASE" ]] || continue
+                if [[ -n "$(find "$_RES_BASE" -path "*/${NAME}/.needs_res" -print -quit 2>/dev/null)" ]]; then
+                    IN_LIST="true"
+                    break
+                fi
+            done
+        fi
+
         if ! GET_FEATURE "DECOMPILE_RES" || [[ "$IN_LIST" != "true" ]]; then
             FLAGS+=("-r")
+        else
+            # Resources need this firmware's framework (installed as 1-<sdk>.apk). Without the tag apktool falls
+            # back to its default 1.apk, which fails on newer attrs ("invalid flags in value: 0x00000200").
+            FLAGS+=("-t" "$SDK")
         fi
 
         # --no-debug-info is equals to baksmali --ac false and other flags and similarly use .locals instead of registers , so we can skip baksmali here.
-        java -jar "$PREBUILTS/apktool/apktool.jar" d --no-debug-info "${FLAGS[@]}" "$FILE" > /dev/null 2>&1 || \
-            ERROR_EXIT "Decompile failed"
+        local _DLOG; _DLOG=$(mktemp)
+        java -jar "$PREBUILTS/apktool/apktool.jar" d --no-debug-info "${FLAGS[@]}" "$FILE" > "$_DLOG" 2>&1 || \
+            { echo "apktool output for $NAME (last 40 lines):"; tail -n 40 "$_DLOG"; rm -f "$_DLOG"; ERROR_EXIT "Decompile failed"; }
+        rm -f "$_DLOG"
 
 
         # Baksmali all DEX files

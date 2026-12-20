@@ -9,3 +9,5 @@ Samsung lists One UI 9 for the [M17 INS build](https://doc.samsungmobile.com/SM-
 No Core or Ultra image has been built, released or physically tested. The source workflow runs synthetic tests. It does not upload firmware.
 
 [Project overview](docs/PROJECT_OVERVIEW.md) · [Open issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Progress](PROGRESS.json) · [Release readiness checklist](docs/RELEASE_CHECKLIST.md) · [Maintainer guide](docs/MAINTAINER_GUIDE.md)
+
+[Revamp integration review](docs/roadmap/REVAMP_8_5_INTEGRATION.md): newer upstream Apktool improvements and isolated blur references added; static compatibility triage available. USB, SSRM and optional features are unverified on Nexus.

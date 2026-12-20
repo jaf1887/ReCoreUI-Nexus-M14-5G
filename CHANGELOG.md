@@ -2,6 +2,8 @@
 
 ## Unreleased · Nexus identity
 
+- Added Revamp 8.5 resource-decoding/tool diagnostics, isolated blur-slider source references and read-only USB/SSRM/blur compatibility triage. No firmware fixes are claimed until verified on Nexus Core. See the [integration review](docs/roadmap/REVAMP_8_5_INTEGRATION.md).
+
 - Added public issue and pull request templates, maintainer triage guidance and a candidate-specific release evidence checklist. Documentation only; no new firmware or kernel build is claimed.
 
 - Adopted ReCoreUI Nexus and the `9.0-nexus` development branch. Preserved the former branch and tagged the pre-rebrand source.

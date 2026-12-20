@@ -26,7 +26,8 @@
     "Resumable archive preparation and Core comparison entry points",
     "Full binary F stock control completed on WSL",
     "Nexus branding, source checks and documentation",
-    "Maintainer triage guide, release verification checklist and contributor templates published"
+    "Maintainer triage guide, release verification checklist and contributor templates published",
+    "Revamp 8.5 source review: Apktool updates, isolated blur reference and read-only USB/SSRM/blur triage"
   ],
   "pending": [
     "Input verification",
@@ -91,5 +92,15 @@
     "project24_layout": "0xedfc7a5c",
     "status": "Upstream incompatible. Review changes in Actions before porting.",
     "physical_boot_verified": false
+  },
+  "revamp_review": {
+    "source_commit": "222079cd19ef9878b4bb1dc030852c5fc9c62069",
+    "status": "Source staged; actual M17 and M14 candidate compatibility unverified",
+    "legacy_build_enabled": false,
+    "physical_boot_verified": false,
+    "blur_enabled": false,
+    "usb_patch_active_in_core": false,
+    "ssrm_fix_validated": false,
+    "evidence": "docs/roadmap/REVAMP_8_5_INTEGRATION.md"
   }
 }
