@@ -2,6 +2,8 @@
 
 ## Unreleased · Nexus identity
 
+- Added public issue and pull request templates, maintainer triage guidance and a candidate-specific release evidence checklist. Documentation only; no new firmware or kernel build is claimed.
+
 - Adopted ReCoreUI Nexus and the `9.0-nexus` development branch. Preserved the former branch and tagged the pre-rebrand source.
 - Added an original N mark, theme-aware banners, documentation header and social artwork.
 - Separated host checks from historical firmware upload workflows. Updated display names and installer copy. Boot assets and firmware identifiers are unchanged.
