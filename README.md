@@ -80,6 +80,10 @@ Never use a donor bootloader, modem, partition table or EFS on the M14. Keep the
 
 See the [development roadmap](docs/ROADMAP.md) for acceptance criteria. Contributions should include a reproducible test, the affected model and a clear account of what changed. Start with the [contributor guide](CONTRIBUTING.md).
 
+## Public development and release readiness
+
+See the [maintainer guide](docs/MAINTAINER_GUIDE.md) for issue triage, review and contribution workflows. Track release gates using the [release checklist](docs/RELEASE_CHECKLIST.md). Historical [source-check evidence](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/49320561824) is limited to Linux host checks and synthetic fixtures, not physical boot or release approval.
+
 ## Lineage and licence
 
 Maintained by [jaf1887](https://github.com/jaf1887). Based on **Abhinav-Sharmaaaa’s ReCoreUI-Revamp** and **Krrish Jaat’s ReCoreUI**. The [credits](docs/UPSTREAM_CREDITS.md) distinguish inherited work from the Nexus additions.
