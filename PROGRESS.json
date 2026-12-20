@@ -25,7 +25,8 @@
     "Google Play model and codename cross-check",
     "Resumable archive preparation and Core comparison entry points",
     "Full binary F stock control completed on WSL",
-    "Nexus branding, source checks and documentation"
+    "Nexus branding, source checks and documentation",
+    "Maintainer triage guide, release verification checklist and contributor templates published"
   ],
   "pending": [
     "Input verification",
