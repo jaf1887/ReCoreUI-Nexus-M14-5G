@@ -17,3 +17,5 @@ The goal is ReCoreUI Nexus 9.0 Ultra. No release date is set.
 No optional feature may displace the target thermal or charging controls. See the [compatibility matrix](../COMPATIBILITY_MATRIX.md), [feature assessment](../GALAXY_AI_COMPATIBILITY.md) and [progress tracker](../PROGRESS.json).
 
 [Revamp stability and blur integration review](roadmap/REVAMP_8_5_INTEGRATION.md): run static compatibility triage before any adoption; complete Core hardware acceptance before optional features.
+
+The source-only Core input stage now supports verified offline partition staging after donor comparison. The actual migration stage is blocked until the pinned M17 archive and target reference are available; the staged logical copies must never be flashed.

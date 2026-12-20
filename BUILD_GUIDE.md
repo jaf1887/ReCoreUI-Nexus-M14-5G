@@ -20,6 +20,27 @@ The local F digest pins the inspected sample only. Its CSC AVB failures remain o
 
 The comparison stage checks the logical partitions against embedded vbmeta_system, extracts EROFS, checks the two firmware identities, compares the target thermal baseline and looks for the level 7 framework matrix. The provider search combines the target hardware with the chosen framework. Read the generated summary.json, native.json and device.json together. The estimate substitutes source system and product sizes in the target layout. It excludes future patches, alignment and regeneration overhead. Missing platform packages or incompatible formats stop analysis. A passed comparison cannot authorise installation or substitute for checkvintf, kernel testing or physical acceptance. The donor path awaits a real M17 archive.
 
+## Stage verified Core migration inputs
+
+The pinned M17 INS archive is listed at [SamFW](https://samfw.com/firmware/SM-M176B/INS/M176BXXS8DZK6) and [SamMobile](https://www.sammobile.com/samsung/galaxy-m17-5g/firmware/SM-M176B/INS/download/M176BXXS8DZK6/2245664/), both reporting MD5 `aaf89008b4b5db265b8489ae2250fb31`. SamMobile specifies 7,312,516,424 bytes. This is a catalogue cross-check, not an authenticated SHA-256. Obtain the archive from an authorised source and independently establish its SHA-256 before preparing it. Check the actual local input with:
+
+```sh
+python3 scripts/port9/intake.py verify-donor "$M17_ZIP"
+```
+
+An existing donor workspace from before catalogue validation must be prepared into a fresh directory if its inventory lacks the pinned catalogue check.
+
+After both `--prepare-port9` commands, stage the first offline Core migration input set:
+
+```sh
+bash build.sh --stage-core "$R/prepared-f" "$R/prepared-m17" \
+  "$TRUSTED_SHA256" "$R/avbtool.py" "$R/erofs/bin/fsck.erofs" "$R/core-inputs-001"
+```
+
+The command re-runs the donor comparison under both workspace locks and stops on native dependency, AVB source consistency, identity or capacity failures. It copies only unmodified verified M17 framework logical images and M14 hardware logical images into an atomic private output with per-image source roles, hashes and a conservative aligned capacity estimate. It does not accept source-only CI as comparison evidence. Allow extra storage equal to the total selected partition sizes. If a source layout introduces an unknown logical partition or separate system_ext layout change, stop for explicit review.
+
+The resulting directory is **not a port ROM** and must not be flashed. Source partition signatures are not a valid mixed AVB chain. No super image, vbmeta, boot, modem, installer or recovery is produced. Actual framework adaptation, target thermal/charging policy integration, SELinux and VINTF verification, file metadata preservation, packaging and independent security/recovery gates remain the next stages. No optional AI patches are enabled.
+
 ## Individual diagnostic commands
 
 ```sh

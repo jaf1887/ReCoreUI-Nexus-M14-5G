@@ -27,7 +27,8 @@
     "Full binary F stock control completed on WSL",
     "Nexus branding, source checks and documentation",
     "Maintainer triage guide, release verification checklist and contributor templates published",
-    "Revamp 8.5 source review: Apktool updates, isolated blur reference and read-only USB/SSRM/blur triage"
+    "Revamp 8.5 source review: Apktool updates, isolated blur reference and read-only USB/SSRM/blur triage",
+    "M17 catalogue MD5/size cross-check and synthetic-tested private Core logical-input staging pipeline"
   ],
   "pending": [
     "Input verification",
@@ -61,13 +62,14 @@
     "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
   },
   "branch": "9.0-nexus",
-  "last_successful_commit": "2042db23de62c728a2764646b52e6477af7118a9",
-  "build": "Development, no images",
+  "last_successful_commit": "21c39abc774672ab15eb41da7d84235545e71d68",
+  "build": "Development; staging code implemented, no real Core images",
   "tests": [
     "28 WSL fixture cases passed",
     "Legacy build refused with status 2",
     "17 of 19 binary F partition descriptor checks passed. Full chain failed.",
-    "Binary F 267 base and 19 conditional Android kernel requirements matched"
+    "Binary F 267 base and 19 conditional Android kernel requirements matched",
+    "Revamp source CI 50647102754 passed; six additional catalogue/staging fixture tests passed locally; complete new CI pending"
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -75,7 +77,7 @@
     "~/recore9/thermal.json",
     "~/recore9/elf-f.json"
   ],
-  "next": "Obtain authorised M176BXXS8DZK6 archive and trusted digest, run intake",
+  "next": "Acquire authorised M176BXXS8DZK6 archive and independent digest; verify catalogue and prepare both real inputs, rerun donor comparison, then stage private Core inputs",
   "rebrand": {
     "objective": "ReCoreUI Nexus — Complete Professional Rebranding and GitHub Portfolio Transformation",
     "repository": "https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G",
@@ -102,5 +104,13 @@
     "usb_patch_active_in_core": false,
     "ssrm_fix_validated": false,
     "evidence": "docs/roadmap/REVAMP_8_5_INTEGRATION.md"
+  },
+  "core_staging": {
+    "status": "Fixture-tested; no real donor input",
+    "command": "bash build.sh --stage-core",
+    "release_ready": false,
+    "flashable": false,
+    "donor_catalogue_md5": "aaf89008b4b5db265b8489ae2250fb31",
+    "donor_catalogue_bytes": 7312516424
   }
 }

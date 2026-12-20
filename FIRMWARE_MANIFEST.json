@@ -303,7 +303,16 @@
     "sha256": null,
     "extracted": false,
     "play_device": "a17x",
-    "device_record": "https://storage.googleapis.com/play_public/supported_devices.html"
+    "device_record": "https://storage.googleapis.com/play_public/supported_devices.html",
+    "catalogue_zip": {
+      "bytes": 7312516424,
+      "md5": "aaf89008b4b5db265b8489ae2250fb31",
+      "sources": [
+        "https://samfw.com/firmware/SM-M176B/INS/M176BXXS8DZK6",
+        "https://www.sammobile.com/samsung/galaxy-m17-5g/firmware/SM-M176B/INS/download/M176BXXS8DZK6/2245664/"
+      ],
+      "note": "Matching published MD5 from two catalogues, not independently authenticated SHA-256 or proof of firmware authenticity."
+    }
   },
   "secondary": {
     "model": "SM-S711B",

@@ -17,6 +17,10 @@
 
 set -o pipefail
 case "${1:-}" in
+    --stage-core)
+        shift
+        exec python3 "$(dirname "$0")/scripts/port9/stage_core.py" "$@"
+        ;;
     --review-revamp)
         shift
         exec python3 "$(dirname "$0")/scripts/port9/revamp_review.py" "$@"

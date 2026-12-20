@@ -2,6 +2,8 @@
 
 ## Unreleased · Nexus identity
 
+- Added pinned M17 catalogue archive checks and a verified offline Core logical-input staging command with role separation, aligned capacity and digest checks. Staging is not a complete ROM or flashable output.
+
 - Added Revamp 8.5 resource-decoding/tool diagnostics, isolated blur-slider source references and read-only USB/SSRM/blur compatibility triage. No firmware fixes are claimed until verified on Nexus Core. See the [integration review](docs/roadmap/REVAMP_8_5_INTEGRATION.md).
 
 - Added public issue and pull request templates, maintainer triage guidance and a candidate-specific release evidence checklist. Documentation only; no new firmware or kernel build is claimed.

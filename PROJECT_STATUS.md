@@ -11,3 +11,5 @@ No Core or Ultra image has been built, released or physically tested. The source
 [Project overview](docs/PROJECT_OVERVIEW.md) · [Open issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Progress](PROGRESS.json) · [Release readiness checklist](docs/RELEASE_CHECKLIST.md) · [Maintainer guide](docs/MAINTAINER_GUIDE.md)
 
 [Revamp integration review](docs/roadmap/REVAMP_8_5_INTEGRATION.md): newer upstream Apktool improvements and isolated blur references added; static compatibility triage available. USB, SSRM and optional features are unverified on Nexus.
+
+The [Core input staging command](BUILD_GUIDE.md#stage-verified-core-migration-inputs) is implemented and fixture-tested. The M17 archive is still missing from this workspace. Staging has not been executed with real donor firmware. Previous [Revamp source CI](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/50647102754) passed; no physical validation is implied.

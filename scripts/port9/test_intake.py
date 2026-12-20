@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import tarfile
@@ -5,6 +6,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 import intake
 
@@ -16,6 +18,9 @@ class Intake(unittest.TestCase):
         self.root = Path(tmp.name)
         self.file = self.root / "test.zip"
         self.out = self.root / "out"
+        catalogue = patch.dict(intake.CAT["primary"], {"catalogue_zip": None})
+        catalogue.start()
+        self.addCleanup(catalogue.stop)
 
     def fixture(self, member="super.img.lz4", keys=("AP", "BL", "CSC", "CP")):
         data = io.BytesIO()
@@ -57,6 +62,16 @@ class Intake(unittest.TestCase):
             self.file.write_text(bad)
             with self.assertRaises(ValueError):
                 intake.properties(self.file)
+
+    def test_catalogue(self):
+        data = b"synthetic donor"
+        expected = {"bytes": len(data), "md5": hashlib.md5(data, usedforsecurity=False).hexdigest()}
+        record = intake.archive_fingerprints(io.BytesIO(data), expected)
+        self.assertEqual(record["sha256"], hashlib.sha256(data).hexdigest())
+        with self.assertRaisesRegex(ValueError, "catalogue"):
+            intake.archive_fingerprints(io.BytesIO(data + b"x"), expected)
+        with self.assertRaisesRegex(ValueError, "catalogue"):
+            intake.archive_fingerprints(io.BytesIO(b"x"*len(data)), expected)
 
     def test_profiles(self):
         cfg = json.loads((intake.ROOT / "BUILD_MANIFEST.json").read_text())

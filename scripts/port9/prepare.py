@@ -106,8 +106,11 @@ def run(role, archive, digest, work):
     with (work/".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         identity = role + ":" + intake.CAT[role]["build"] + ":" + digest
-        if (work/"containers").exists() and sha(archive) != digest:
-            raise ValueError("source archive changed")
+        if (work/"containers").exists():
+            with archive.open("rb") as f:
+                verified = intake.archive_fingerprints(f, intake.CAT[role].get("catalogue_zip"))
+            if verified["sha256"] != digest:
+                raise ValueError("source archive changed")
         first = step(work, "containers", identity,
                      lambda dest: containers(role, archive, digest, dest))
         step(work, "logical", first, lambda dest: split(work/"containers/data", dest))

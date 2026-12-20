@@ -108,6 +108,12 @@ def source(work, role, digest, tool, fsck):
     first = json.loads((work/"containers/checkpoint.json").read_text())
     if first["input"] != tag:
         raise ValueError("wrong firmware role, build or digest")
+    if role == "primary":
+        inventory = json.loads((work/"containers/data/inventory.json").read_text())
+        catalogue = intake.CAT["primary"]["catalogue_zip"]
+        if (inventory.get("catalogue_md5") != catalogue["md5"] or inventory.get("bytes") != catalogue["bytes"]
+                or inventory.get("sha256") != digest):
+            raise ValueError("donor catalogue verification missing; prepare in a fresh workspace")
     lp = recheck(work, "logical", first["output"])
     directory = work/"logical/data"
     parts = check_images(directory, tool, role)
@@ -183,6 +189,7 @@ def compare(target_work, donor_work, digest, avbtool, fsck):
     if result["missing"] or result["unresolved"] or any(g["remaining"] < 0 for g in sizes.values()):
         raise ValueError("unresolved native dependencies or insufficient group capacity")
     print("Analysis only. No images built.")
+    return report
 
 
 if __name__ == "__main__":
