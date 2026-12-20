@@ -48,7 +48,7 @@ def package(work, stock, output):
     report = audit(stock, work/"out")
     if report["incompatible"]:
         raise ValueError(report)
-    script = TEMPLATE.read_bytes().replace(b"@IMAGE_SHA256@", hashlib.sha256(data).hexdigest().encode())
+    script = TEMPLATE.read_text().encode().replace(b"@IMAGE_SHA256@", hashlib.sha256(data).hexdigest().encode())
     subprocess.run(["sh", "-n"], input=script, check=True)
     files = {"Image":data, "anykernel.sh":script}
     for path in git(work/"ak3", "ls-tree", "-r", "--name-only", AK3, "tools", "META-INF", "LICENSE").decode().splitlines():
@@ -56,8 +56,13 @@ def package(work, stock, output):
     if not {"LICENSE", "META-INF/com/google/android/update-binary", "tools/ak3-core.sh",
             "tools/magiskboot", "tools/busybox"} <= files.keys():
         raise ValueError("missing AnyKernel3 files")
+    write_package(files, output)
+    print(report)
+
+
+def write_package(files, output):
     output.mkdir(parents=True, exist_ok=False)
-    archive = output/"Nexus-M14x-DZI1-5.15.211-rc3-development.zip"
+    archive = output/"Nexus-M14x-DZI1-5.15.211-rc3-r2-development.zip"
     with ZipFile(archive, "x") as z:
         for path, payload in sorted(files.items()):
             info = ZipInfo(path)
@@ -69,8 +74,21 @@ def package(work, stock, output):
             raise ValueError("archive verification failed")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (output/"SHA256SUMS").write_text(f"{digest}  {archive.name}\n")
-    print(report, archive, digest)
+    print(archive, digest)
 
 
 if __name__ == "__main__":
-    package(*(Path(p).resolve() for p in sys.argv[1:]))
+    if len(sys.argv) == 4 and sys.argv[1] == "--from-reviewed":
+        source = Path(sys.argv[2])
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != "d4aefee77ea8b2030431a0753eb50fd2eb268b8f23796a8cb59857ff4b792b3e":
+            raise ValueError("requires reviewed Nexus DZI1 development ZIP")
+        from io import BytesIO
+        with ZipFile(BytesIO(data)) as old:
+            files = {name: old.read(name) for name in old.namelist()}
+        digest = hashlib.sha256(files["Image"]).hexdigest()
+        files["anykernel.sh"] = TEMPLATE.read_text().encode().replace(b"@IMAGE_SHA256@", digest.encode())
+        subprocess.run(["sh", "-n"], input=files["anykernel.sh"], check=True)
+        write_package(files, Path(sys.argv[3]))
+    else:
+        package(*(Path(p).resolve() for p in sys.argv[1:]))

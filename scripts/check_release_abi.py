@@ -59,7 +59,16 @@ def audit(root, archive):
     if archive.is_dir():
         return compare(root, compiled(archive))
 
-    pinned(archive.read_bytes(), "bce1e627312e5891fbf5a84a4d88f52adacf1662cb4b534ef1b1c1e8270a27ad")
+    data = archive.read_bytes()
+    if hashlib.sha256(data).hexdigest() == "2c0b01c3562fd56c882f55708231c9db0d4dc06b3549cb5c078336ffce3cf58f":
+        with zipfile.ZipFile(archive) as z:
+            image = pinned(z.read("Image"), "864f311c4a871fc298c8c161273ed15daf5f6201d7d6d4226c2f8dde465e2b41")
+            installer = z.read("anykernel.sh").splitlines()
+        result = compare(root, exports(image, 0x222cdd8, 0x225ad20, 15686))
+        result["installer_device_check"] = b"do.devicecheck=1" in installer
+        return result
+
+    pinned(data, "bce1e627312e5891fbf5a84a4d88f52adacf1662cb4b534ef1b1c1e8270a27ad")
     with zipfile.ZipFile(archive) as z:
         image = pinned(z.read("./Image"), "58f9468e3d6c6632bf85bf8151b861f166c34b83db2f2d223983c972cb4f2fb1")
         installer = z.read("./anykernel.sh").splitlines()

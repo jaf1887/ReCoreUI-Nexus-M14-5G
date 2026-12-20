@@ -61,3 +61,20 @@ Do not flash the older public ZIP. This local replacement has no
 physical boot, recovery, manager pairing or charging safety evidence.
 Binary F alone does not identify DZI1. A wrong boot image can prevent
 startup and cause data loss. Keep the stock boot chain and backups.
+
+## DZI1 development revision 2
+
+Do not flash the checked Project24 ZIP on M146BXXSFDZI1. Its module_layout
+CRC is 0xedfc7a5c. Stock modules require 0x0222dd63. The installer also
+disables device verification. The ABI checker recognizes this exact archive.
+
+Revision 2 retains the reviewed Nexus 5.15.211 BakaSU rc3 Image, without
+SUSFS or BBR3. It requires ro.boot.flash.locked to report 0 and checks
+stock boot, init_boot, vendor_boot and dtbo. Modified partitions can
+prevent installation even on a rooted device. Never force an installation.
+Physical boot and Kernel Flasher operation remain unverified. Flashing can
+cause data loss or a boot loop. Keep a recovery plan and stock firmware.
+
+To reproduce from the reviewed development ZIP, run
+`python3 -B scripts/package_m14x.py --from-reviewed ORIGINAL.zip NEW_DIRECTORY`.
+The original ZIP digest is pinned. The full source build remains available above.

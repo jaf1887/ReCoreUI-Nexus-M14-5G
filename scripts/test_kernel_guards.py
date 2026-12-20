@@ -1,5 +1,6 @@
 """Exercise installer guards with fake getprop and no block devices or recovery tools."""
 import struct
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -32,6 +33,7 @@ getprop() {
   case "$1" in
     ro.product.vendor.model) echo "$MODEL";;
     ro.product.vendor.device) echo "$DEVICE";;
+    ro.boot.flash.locked) echo "$LOCKED";;
     ro.boot.bootloader) echo "$BUILD";;
   esac
 }
@@ -44,11 +46,11 @@ boot_attributes
                 if line.startswith("check_digest "):
                     source = source.replace(line.split()[-1], "expected")
             source = 'sha256sum() { if [ "$1" = "$BAD" ]; then echo wrong; else echo expected; fi; }\n'+source
-            for override in ({}, {"DEVICE":"m17x"}, {"MODEL":"SM-M176B"}, {"BUILD":"unknown"},
+            for override in ({}, {"LOCKED":"1"}, {"LOCKED":""}, {"DEVICE":"m17x"}, {"MODEL":"SM-M176B"}, {"BUILD":"unknown"},
                              *({"BAD":"./mock/"+p} for p in ("vendor_boot","dtbo","boot","init_boot")),
                              {"BAD":"./Image"}):
-                env = dict(MODEL="SM-M146B", DEVICE="m14x", BUILD="M146BXXSFDZI1")
-                result = subprocess.run(["/bin/sh", "-c", source], cwd=tmp, env=env | override,
+                env = dict(LOCKED="0", MODEL="SM-M146B", DEVICE="m14x", BUILD="M146BXXSFDZI1")
+                result = subprocess.run([shutil.which("sh") or "/bin/sh", "-c", source], cwd=tmp, env=env | override,
                                         text=True, capture_output=True)
                 self.assertEqual(result.returncode, int(bool(override)), result.stderr)
                 self.assertEqual(result.stdout.strip(), "rejected" if override else "simulated")

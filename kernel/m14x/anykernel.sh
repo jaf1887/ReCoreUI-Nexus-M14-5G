@@ -33,6 +33,7 @@ check_digest() {
 [ "$(getprop ro.product.vendor.model)" = SM-M146B ] || stop_install "Requires SM-M146B"
 [ "$(getprop ro.product.vendor.device)" = m14x ] || stop_install "Requires m14x"
 [ "$(getprop ro.boot.bootloader)" = M146BXXSFDZI1 ] || stop_install "Requires stock DZI1 bootloader"
+[ "$(getprop ro.boot.flash.locked)" = 0 ] || stop_install "Requires confirmed unlocked bootloader"
 [ "$BLOCK" = /dev/block/by-name/boot ] || stop_install "Unexpected boot partition"
 for part in boot vendor_boot dtbo init_boot; do
     [ -b "/dev/block/by-name/$part" ] || stop_install "Missing $part"

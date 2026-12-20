@@ -90,5 +90,15 @@
     "sha256": "d4aefee77ea8b2030431a0753eb50fd2eb268b8f23796a8cb59857ff4b792b3e",
     "image_sha256": "f1bd64bb0b1caa0bd173721d022729bbdf5521839c83e54f10ad5dbb6d451c34"
   },
-  "last_successful_commit": "a759f146625a0affbf75b910da01a7ba78f0f160"
+  "last_successful_commit": "a759f146625a0affbf75b910da01a7ba78f0f160",
+  "project24_update": {
+    "stage": "development",
+    "zip": "Nexus-M14x-DZI1-5.15.211-rc3-r2-development.zip",
+    "sha256": "1675bd5e4311b6bfbba7937f951a79178632b400457b5582e3e5865095b521a3",
+    "project24_module_layout": "0xedfc7a5c",
+    "stock_layout": "0x222dd63",
+    "installer_simulation": "passed",
+    "physical_boot_verified": false,
+    "image_sha256": "f1bd64bb0b1caa0bd173721d022729bbdf5521839c83e54f10ad5dbb6d451c34"
+  }
 }
