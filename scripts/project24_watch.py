@@ -6,17 +6,54 @@ import os
 from pathlib import Path
 import re
 import urllib.request
+import urllib.error
+import time
+from email.utils import parsedate_to_datetime
 import zipfile
 import zlib
 
 UP = "MrPankaj24/Project-24"
-OURS = "jaf1887/ReCoreUI-Nexus-M14-5G"
+OURS = "jaf1887/nexus-kernel-m14x"
 LIMIT = 96 * 1024 * 1024
+
+
+_next = 0.0
+
+
+def reserve():
+    global _next
+    time.sleep(max(0, _next - time.monotonic()))
+    _next = time.monotonic() + 1.55
+
+
+def fetch(url):
+    request = urllib.request.Request(url)
+    if url.startswith("https://api.github.com/") and os.getenv("GH_TOKEN"):
+        request.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+    for attempt in range(5):
+        reserve()
+        try:
+            return urllib.request.urlopen(request, timeout=60)
+        except urllib.error.HTTPError as error:
+            retry = error.headers.get("Retry-After")
+            exhausted = error.headers.get("X-RateLimit-Remaining") == "0"
+            if attempt == 4 or not (error.code == 429 or
+                                    (error.code == 403 and (retry or exhausted))):
+                raise
+            delay = 2 ** (attempt + 1)
+            if retry:
+                try:
+                    delay = max(delay, float(retry))
+                except ValueError:
+                    delay = max(delay, parsedate_to_datetime(retry).timestamp() - time.time())
+            if exhausted:
+                delay = max(delay, float(error.headers.get("X-RateLimit-Reset", 0)) - time.time() + 1)
+            time.sleep(delay)
 
 
 def api(repo, path):
     url = "https://api.github.com/repos/" + repo + "/" + path
-    with urllib.request.urlopen(url, timeout=30) as response:
+    with fetch(url) as response:
         return json.load(response)
 
 
@@ -24,6 +61,8 @@ def latest(repo, pattern):
     for page in range(1, 6):
         rows = api(repo, f"releases?per_page=50&page={page}")
         for release in rows:
+            if release["draft"]:
+                continue
             for asset in release["assets"]:
                 if re.fullmatch(pattern, asset["name"], re.I):
                     return release, asset
@@ -75,7 +114,7 @@ def inspect(repo, pattern):
     url = asset["browser_download_url"]
     if not url.startswith(f"https://github.com/{repo}/releases/download/"):
         raise ValueError("Unexpected asset location")
-    with urllib.request.urlopen(url, timeout=60) as response:
+    with fetch(url) as response:
         data = response.read(LIMIT + 1)
     digest = "sha256:" + hashlib.sha256(data).hexdigest()
     if len(data) > LIMIT or digest != asset["digest"]:

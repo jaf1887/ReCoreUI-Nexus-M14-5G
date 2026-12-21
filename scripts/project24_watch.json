@@ -1,14 +1,14 @@
 {
   "project24": {
-    "module_layout": "0xedfc7a5c",
-    "tag": "P24-m14x-BakaSU-Run129",
-    "published": "2026-12-20T04:10:24Z",
-    "archive": "sha256:6800b6d59c1bafe4cd6df7620021db851d41d991d867b5acf127f5cde6fe06f5",
-    "image": "c570d47bedcad860e3d7f80b6a587048ed4641821085531db6a33308f1d20aa6",
+    "module_layout": "0xb2f05a4c",
+    "tag": "P24-m14x-BakaSU-Run132",
+    "published": "2026-12-20T10:04:20Z",
+    "archive": "sha256:6f0dfd41653e90fd322602dffe799fee4229c7786f7802e044a85b4e5770ba7c",
+    "image": "9649e25112606010130bde754cee6019ce452b697ef7996c870de1bacb0642a4",
     "linux": "5.15.211",
     "device_check": false,
     "modules": [
-      "sha256:0e9517af5038bd8876be79ab192031a5ff516aa73adcc34606f3818e3b9231a8"
+      "sha256:6dd1614369905582a2e1a04d0e982e85364bbfec97c2612dfde8a5aae7fe8988"
     ],
     "managers": [],
     "MODULES": true,
@@ -20,10 +20,10 @@
   },
   "nexus": {
     "module_layout": "0x222dd63",
-    "tag": "nexus-manager-35307-m14x-dzi1-r2",
-    "published": "2026-12-20T08:48:43Z",
-    "archive": "sha256:1675bd5e4311b6bfbba7937f951a79178632b400457b5582e3e5865095b521a3",
-    "image": "f1bd64bb0b1caa0bd173721d022729bbdf5521839c83e54f10ad5dbb6d451c34",
+    "tag": "m14x-dzi1-bakasu-35307-r3-dev",
+    "published": "2026-12-20T22:37:34Z",
+    "archive": "sha256:0a521de9b4e310e9f0129206ffe5c54df7c611c9ed8d1f29d7c85e3893e361e6",
+    "image": "fb0eaa96c19fd9b4cf76faccb4d1d532db6a5398fef37cbb5e318a84f294ca44",
     "linux": "5.15.211",
     "device_check": true,
     "modules": [],

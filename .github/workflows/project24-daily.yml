@@ -23,4 +23,6 @@ jobs:
             /scripts/project24_watch.py
             /scripts/project24_watch.json
       - name: Verify kernel assets and compare reviewed revisions
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -B scripts/project24_watch.py

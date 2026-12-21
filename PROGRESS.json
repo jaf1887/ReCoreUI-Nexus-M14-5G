@@ -89,9 +89,11 @@
   },
   "project24_watch": {
     "schedule": "06:23 UTC daily",
-    "reviewed_run": 129,
+    "reviewed_run": 132,
+    "nexus_tag": "m14x-dzi1-bakasu-35307-r3-dev",
+    "comparison_repo": "jaf1887/nexus-kernel-m14x",
     "stock_dzi1_layout": "0x222dd63",
-    "project24_layout": "0xedfc7a5c",
+    "project24_layout": "0xb2f05a4c",
     "status": "Upstream incompatible. Review changes in Actions before porting.",
     "physical_boot_verified": false
   },
