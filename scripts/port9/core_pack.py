@@ -8,13 +8,13 @@ import stat
 import sys
 
 import avb_trial
+import core_boot
 from csc_mounts import PINS, fragment, member
 from logical_avb import EXPECTED
 from core_image import assemble
 from metadata import inventory
 from super_trial import build
 
-KEY_ID = "bbb362af76347e7f3161ff24ef5437a95c81bb6cacb628c36bd53626dac1fd65"
 BIN = ("init", "app_process32", "app_process64", "servicemanager", "surfaceflinger", "vold")
 FILES = ("etc/init/hw/init.rc", "etc/init/hw/init.zygote64.rc", "etc/init/hw/init.zygote64_32.rc",
          "lib/libandroid_runtime.so", "lib64/libandroid_runtime.so", "framework/services.jar",
@@ -87,11 +87,12 @@ def pack(root, data, key):
     os.environ["PATH"] = str(root/"ota17174557/bin") + os.pathsep + os.environ["PATH"]
     avb_trial.trial(root, signed, key, image, sha)
     trial = json.loads((signed/"trial.json").read_text())
-    if trial["test_key_sha256"] != KEY_ID:
+    if trial["test_key_sha256"] != core_boot.TEST:
         raise ValueError("unexpected test key")
+    chain = core_boot.audit(root, data)
     build(root, signed, output)
     report = json.loads((output/"readback.json").read_text())
-    report.update(first_stage_erofs=mounts, data_sha256=sha, startup_entries=count, hardware_verified=False,
+    report.update(boot_metadata=chain, first_stage_erofs=mounts, data_sha256=sha, startup_entries=count, hardware_verified=False,
                   profile="Core", target="M146BXXSFDZI1", system="M176BXXS8DZK6")
     (data/"core.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps(report, indent=2))

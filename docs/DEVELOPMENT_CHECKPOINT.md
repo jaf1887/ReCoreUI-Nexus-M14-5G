@@ -40,3 +40,20 @@ records and [assembly results](../TEST_REPORT.md#core02-assembly).
 
 Keep this image offline. Test key trust, recovery, strict policy, security
 HALs and thermal startup remain unresolved. No phone was flashed.
+
+## Core02 boot metadata
+
+Run `python3 -B scripts/port9/core_boot.py ~/recore9 work/core02` under WSL.
+The same check runs before lpmake in new private Core builds. On Core02
+both signed metadata files agreed with all six logical footers. Only the
+system descriptor changed from DZI1. The candidate root metadata verified
+the boot, init_boot, vendor_boot and recovery hashes over their declared
+ranges. All 161 WSL tests passed.
+
+For system, normal first stage selects vbmeta_system and stock recovery
+selects vbmeta. Recovery also lists system_ext as logical. The actual
+six-partition layout embeds it in system. The rebuilt inventory confirms
+the /system_ext link to /system/system_ext and the SystemUI APK there.
+Do not create an extra partition from that recovery entry. The stock and
+test signer fingerprints differ. No physical acceptance, trusted test key
+or recovery procedure has been demonstrated.
