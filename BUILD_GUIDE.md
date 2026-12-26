@@ -423,3 +423,27 @@ to policy_writers filters rules by concrete source. For example, run
 `policy_writers "$policy" sysfs_ss_writable init_dev_config`. Without the
 source argument it lists all possible writers. Both conditional branches
 are included. An allow rule alone does not demonstrate a device write.
+
+## M14 Core private assembly
+
+Use the pinned DZI1 and DZK6 trees, layout, source inventory and compiled
+inventory reader from the earlier OEM trial. Run from the repository in
+WSL with a new D-drive output path and at least 24 GiB free. Keep the test
+key private. No installation scripts or device operations are involved.
+
+```bash
+base=$HOME/recore9
+out=$PWD/work/core02
+mkdir -p "$PWD/work"
+export TMPDIR="$PWD/work" PYTHONDONTWRITEBYTECODE=1
+bash build.sh --core-data "$base" "$out" &&
+    bash build.sh --core-pack "$base" "$out" "$base/build/avb_keys/test_key.pem"
+```
+
+The first step checks the actual version properties, signed modem client,
+metadata and content hashes. It uses target-trial for the two framework CIL
+files. The separate target-usb experiment is excluded. The second step
+checks startup files, AVB, FEC, partition layout and readback. Only a
+completed core.json records assembly success. Keep partial output separate
+and use a new path for a clean rebuild. The test key has no demonstrated
+bootloader trust. Never flash these development images.

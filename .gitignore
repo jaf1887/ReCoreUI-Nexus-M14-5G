@@ -45,3 +45,5 @@ __pycache__/
 *.p12
 *.enc4
 *.log
+/work/
+*.raw

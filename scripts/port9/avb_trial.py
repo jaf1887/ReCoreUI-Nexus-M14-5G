@@ -26,8 +26,12 @@ def inventory(tool, path):
                            and d.partition_name == "system")))
 
 
-def trial(base, out, key):
+def trial(base, out, key, candidate=None, expected_sha=None):
     system_sha = "45e746d052112d1baffec743170f5dff52be66f72c09c5e5d32c9a1e74697ab3"
+    if candidate is not None:
+        if not expected_sha or digest(candidate) != expected_sha:
+            raise ValueError("Core data image digest mismatch")
+        system_sha = expected_sha
     stock = base / "m14-lp"
     lp = stock / "layout.json"
     if digest(lp) != "e31c7b906c676a96729eca7be55be62bcf1a6647fc7c81e5be7bb2788b533a6e":
@@ -48,7 +52,7 @@ def trial(base, out, key):
         image = stock / (name + ".img")
         expected = layout["partitions"][name]
         if name == "system":
-            shutil.copyfile(base / "oem-trial-1/system.img", system)
+            shutil.copyfile(candidate or base / "oem-trial-1/system.img", system)
             image = system
             if digest(image) != system_sha:
                 raise ValueError("unexpected HIDL trial")

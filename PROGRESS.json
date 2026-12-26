@@ -1,8 +1,9 @@
 {
   "objective": "ReCoreUI 9 Ultra \u2014 Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
-  "phase": "Core compatibility",
-  "task": "M14 product policy and HAL compatibility",
+  "phase": "Core image assembly",
+  "task": "Private DZI1 six-partition build with DZK6 userspace and framework policy overlay",
   "completed": [
+    "Implemented --core-data and --core-pack for M14. Galaxy AI and optional changes on hold. M17 identity and signed M14 dm0 input checks passed.",
     "Compared DZI1 product and unchanged vendor against DZK6, reviewed 16 security client bindings and inspected stock xHCI instructions. See TEST_REPORT.md and KNOWN_ISSUES.md.",
     "Fork",
     "Sparse checkout",
@@ -136,9 +137,10 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "65003bf0030f6be48a20ee354cc251469247d76e",
+  "last_successful_commit": "3b70abcd8616e1386e1c512e72b60655450c4691",
   "build": "Development. Private AVB trial only. No installable package.",
   "tests": [
+    "157 WSL tests passed including Core identity and startup checks. Separate target-usb experiment had 251 possible USB writers and no additions over stock. It is excluded from Core.",
     "154 WSL tests passed. Pinned OTG signature matched. Updated libsepol helper reproduced 253 possible USB writers, two added and charonservice removed. Hardware unverified.",
     "Target init probe compiled in memory only. Strict exit 255, 211 assertions. WSL 152 passed before OTG tests. Windows 153 passed, mkfs.erofs unavailable.",
     "22 WSL fixture cases passed",
@@ -253,7 +255,7 @@
     "D:/recore9-private/core-01/readback.json",
     "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Trace the two additional USB writers to source attributes and compare strict conflicts against both stock policies before changing Core images.",
+  "next": "Verify rebuilt EROFS inventory, package the private Core data image and compare the raw super readback with the DZI1 layout.",
   "avb_trial": {
     "flashable": false,
     "system_fec": true,

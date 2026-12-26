@@ -16,6 +16,14 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--core-data" ]]; then
+    exec bash "$(dirname "$0")/scripts/port9/core_image.sh" "${2:?analysis root}" "${3:?new output}"
+fi
+if [[ "${1:-}" == "--core-pack" ]]; then
+    export TMPDIR="$(realpath -e "${3:?verified data folder}")"
+    [[ -d "$TMPDIR" ]] || exit 2
+    exec python3 -B "$(dirname "$0")/scripts/port9/core_pack.py" "${2:?analysis root}" "$TMPDIR" "${4:?private test key}"
+fi
 if [[ "${1:-}" == "--check-board" ]]; then
     exec python3 "$(dirname "$0")/scripts/port9/board_trees.py" "${2:?WSL analysis root required}"
 fi
