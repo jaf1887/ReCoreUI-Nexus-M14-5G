@@ -3,6 +3,7 @@
   "phase": "Core image assembly",
   "task": "Private DZI1 six-partition build with DZK6 userspace and framework policy overlay",
   "completed": [
+    "Validated Core02 startup references against both stock controls and integrated critical service and SDK-specific APEX checks before private signing.",
     "Integrated normal and recovery AVB route validation in Core packaging and ran it separately against Core02.",
     "Core02 assembled and read back on D. All six logical partition hashes and DZI1 layout matched. Windows verified all four output digests.",
     "Core02 EROFS data image passed fsck and matched all 7096 expected metadata and content entries. SHA-256 independently recomputed on Windows.",
@@ -140,9 +141,10 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "4b1fcb21ebdb64c7fa7f491f08736c0a95920f1d",
+  "last_successful_commit": "eb1a6c02e13eca3e98c7a10c6ca644c69e2a58fb",
   "build": "Development. Core02 raw super and private AVB metadata passed offline readback. Do not flash.",
   "tests": [
+    "167 WSL tests passed. Core02 startup scan covered 213 RC files, 229 services and 21 distinct exec_start targets. init_dev_config unresolved.",
     "161 WSL tests passed. Core02 matched four DZI1 boot hashes and six signed logical footers. Stock signer differs. Bootloader acceptance and physical recovery unknown.",
     "158 WSL tests passed. Three normalized stock fstab tables matched, 24 startup entries present. No physical M14 detected.",
     "157 WSL tests passed including Core identity and startup checks. Separate target-usb experiment had 251 possible USB writers and no additions over stock. It is excluded from Core.",
@@ -264,7 +266,7 @@
     "D:/recore9-private/core-01/readback.json",
     "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Validate actual Core02 Android init service imports and startup executables across M17 system and M14 product, vendor and ODM. Keep test images offline.",
+  "next": "Check boot and system_server classpath declarations against the Core inventory and APEX providers, including ART and i18n. Keep init_dev_config unresolved pending runtime evidence.",
   "avb_trial": {
     "flashable": false,
     "system_fec": true,

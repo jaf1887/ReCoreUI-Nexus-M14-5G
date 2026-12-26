@@ -57,3 +57,24 @@ the /system_ext link to /system/system_ext and the SystemUI APK there.
 Do not create an extra partition from that recovery entry. The stock and
 test signer fingerprints differ. No physical acceptance, trusted test key
 or recovery procedure has been demonstrated.
+
+## Core02 startup graph
+
+Run `python3 -B scripts/port9/core_init.py ~/recore9 work/core02`.
+Keep the extracted m14-tree-apex-check and m17-fixed-apex-check directories
+beside the corresponding firmware trees. New private builds check this
+graph before signing. Existing Core02 was audited separately.
+
+The SDK 37 tethering module selects netbpfload.35rc, overriding the
+/system/bin/false placeholder. The adbd APEX also overrides its system
+declaration. The 213 scanned scripts define 229 services after selection
+and overrides. Eleven paths remain unresolved, all also present as
+unresolved name/path pairs in one or both stock controls. Of 21 distinct
+exec_start targets, only init_dev_config depends on an unresolved property
+(ro.vendor.init_dev_config.path). Five imports remain outside the graph,
+including dynamic hardware paths, prism and two RIL scripts. No service
+was started. This check does not simulate trigger ordering, SELinux,
+linker namespaces, APEX activation or runtime property expansion.
+Core system script and executable hashes are compared to the readback
+inventory. Other partitions and APEX files use the extracted controls.
+167 WSL tests passed.
