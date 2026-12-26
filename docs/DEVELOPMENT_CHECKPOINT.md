@@ -78,3 +78,23 @@ linker namespaces, APEX activation or runtime property expansion.
 Core system script and executable hashes are compared to the readback
 inventory. Other partitions and APEX files use the extracted controls.
 167 WSL tests passed.
+
+## Core02 Java startup providers
+
+From WSL run
+`TMPDIR="$PWD/work" python3 -B scripts/port9/core_classpath.py ~/recore9 work/core02`.
+This requires debugfs, the previous factory APEX extraction and its
+apex-info-list.xml. New Core builds run the audit before signing.
+Core02 was checked separately without modifying the image.
+
+54 protobuf fragments selected 56 boot, 17 dex2oat boot, 22 system server
+and 11 standalone system server entries at SDK 37. These reference 89
+distinct JARs. The checker compared the loose system files and APEX
+containers to the rebuilt inventory and 123 extracted files to the 31
+corresponding ext4 payloads. Ten selected startup definitions were present,
+including SystemServer and PowerManagerService in different DEX 041
+sections of services.jar. 171 Linux tests passed.
+
+The declaration digest pins this donor scan. It does not establish the
+runtime class loader order, compiled ART image compatibility, successful
+service initialization or hardware boot.

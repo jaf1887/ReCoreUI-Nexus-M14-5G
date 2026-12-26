@@ -9,6 +9,7 @@ import sys
 
 import avb_trial
 import core_boot
+import core_classpath
 import core_init
 from csc_mounts import PINS, fragment, member
 from logical_avb import EXPECTED
@@ -80,6 +81,7 @@ def pack(root, data, key):
     mounts = first_stage(root)
     assemble(root, data, True)
     init = core_init.audit(root, data)["summary"]
+    classpath = core_classpath.audit(root, data)
     count = startup(inventory(data/"system.rebuilt"),
                     (root/"m14-tree/vendor/build.prop").read_text().splitlines())
     image = data/"system.img"
@@ -94,7 +96,8 @@ def pack(root, data, key):
     chain = core_boot.audit(root, data)
     build(root, signed, output)
     report = json.loads((output/"readback.json").read_text())
-    report.update(init_graph=init, boot_metadata=chain, first_stage_erofs=mounts, data_sha256=sha, startup_entries=count, hardware_verified=False,
+    report.update(classpath=classpath, init_graph=init, boot_metadata=chain, first_stage_erofs=mounts,
+                  data_sha256=sha, startup_entries=count, hardware_verified=False,
                   profile="Core", target="M146BXXSFDZI1", system="M176BXXS8DZK6")
     (data/"core.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps(report, indent=2))

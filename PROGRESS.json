@@ -3,6 +3,7 @@
   "phase": "Core image assembly",
   "task": "Private DZI1 six-partition build with DZK6 userspace and framework policy overlay",
   "completed": [
+    "Added Core classpath and DEX container validation before test signing. Rechecked the existing Core02 inventory and extracted providers.",
     "Validated Core02 startup references against both stock controls and integrated critical service and SDK-specific APEX checks before private signing.",
     "Integrated normal and recovery AVB route validation in Core packaging and ran it separately against Core02.",
     "Core02 assembled and read back on D. All six logical partition hashes and DZI1 layout matched. Windows verified all four output digests.",
@@ -141,9 +142,10 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "eb1a6c02e13eca3e98c7a10c6ca644c69e2a58fb",
+  "last_successful_commit": "e66e2d1386e4bc5f0ac87c48205ee64681c1b3e4",
   "build": "Development. Core02 raw super and private AVB metadata passed offline readback. Do not flash.",
   "tests": [
+    "171 WSL tests passed. Core02 SDK 37 classpath audit matched 89 JARs, 123 files inside 31 APEX containers and ten startup definitions.",
     "167 WSL tests passed. Core02 startup scan covered 213 RC files, 229 services and 21 distinct exec_start targets. init_dev_config unresolved.",
     "161 WSL tests passed. Core02 matched four DZI1 boot hashes and six signed logical footers. Stock signer differs. Bootloader acceptance and physical recovery unknown.",
     "158 WSL tests passed. Three normalized stock fstab tables matched, 24 startup entries present. No physical M14 detected.",
@@ -266,7 +268,7 @@
     "D:/recore9-private/core-01/readback.json",
     "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Check boot and system_server classpath declarations against the Core inventory and APEX providers, including ART and i18n. Keep init_dev_config unresolved pending runtime evidence.",
+  "next": "Compare Android 17 ART boot image and precompiled classpath requirements with Core02 runtime inputs for both zygote ABIs. Keep init_dev_config open.",
   "avb_trial": {
     "flashable": false,
     "system_fec": true,
