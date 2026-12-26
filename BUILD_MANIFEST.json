@@ -15,6 +15,44 @@
   "enabled_modules": [],
   "release": "Development",
   "outputs": [],
+  "private_core02": {
+    "system_data_bytes": 3994390528,
+    "system_data_sha256": "9cc059d1aad391d1202a7108b302c5482a6b500914eb9e296f42eec14bb44654",
+    "matched_entries": 7096,
+    "source_commit": "8cc54a64b4aa44d2360174213d29ff9a2b7762c0",
+    "primary": "M176BXXS8DZK6",
+    "target": "M146BXXSFDZI1",
+    "policy": "target-trial",
+    "flashable": false,
+    "hardware_verified": false,
+    "system_fec": true,
+    "test_key_sha256": "bbb362af76347e7f3161ff24ef5437a95c81bb6cacb628c36bd53626dac1fd65",
+    "sha256": {
+      "system.img": "ffa70ffdbba8f69b3a141a04ce7266af8fcb21c30af8e2c3aef0f582b5f3ec76",
+      "vbmeta.img": "deedb11d1821788c2c466976799ccd489c7a7c81cac827760a992edce319d12c",
+      "vbmeta_system.img": "11bca407f98e487ea737c1209df09ad1ba9de4ea36c2a2c6c3a87fd4a2055f1e",
+      "super.raw": "f9d2183d7a43d5532c4c33484579d4f4540c3748012de22fde6bd69cd6030d41"
+    },
+    "first_stage_erofs": [
+      "odm",
+      "product",
+      "system",
+      "system_dlkm",
+      "vendor",
+      "vendor_dlkm"
+    ],
+    "data_sha256": "9cc059d1aad391d1202a7108b302c5482a6b500914eb9e296f42eec14bb44654",
+    "startup_entries": 24,
+    "profile": "Core",
+    "system": "M176BXXS8DZK6",
+    "bytes": {
+      "system.img": 5517877248,
+      "vbmeta.img": 9344,
+      "vbmeta_system.img": 3392,
+      "super.raw": 8287944704
+    },
+    "readback_verified": true
+  },
   "display_names": {
     "Core": "ReCoreUI 9 Core — M14x Edition",
     "Ultra": "ReCoreUI 9 Ultra — M14x Edition"

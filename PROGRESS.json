@@ -3,6 +3,8 @@
   "phase": "Core image assembly",
   "task": "Private DZI1 six-partition build with DZK6 userspace and framework policy overlay",
   "completed": [
+    "Core02 assembled and read back on D. All six logical partition hashes and DZI1 layout matched. Windows verified all four output digests.",
+    "Core02 EROFS data image passed fsck and matched all 7096 expected metadata and content entries. SHA-256 independently recomputed on Windows.",
     "Implemented --core-data and --core-pack for M14. Galaxy AI and optional changes on hold. M17 identity and signed M14 dm0 input checks passed.",
     "Compared DZI1 product and unchanged vendor against DZK6, reviewed 16 security client bindings and inspected stock xHCI instructions. See TEST_REPORT.md and KNOWN_ISSUES.md.",
     "Fork",
@@ -137,9 +139,10 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "3b70abcd8616e1386e1c512e72b60655450c4691",
-  "build": "Development. Private AVB trial only. No installable package.",
+  "last_successful_commit": "8cc54a64b4aa44d2360174213d29ff9a2b7762c0",
+  "build": "Development. Core02 raw super and private AVB metadata passed offline readback. Do not flash.",
   "tests": [
+    "158 WSL tests passed. Three normalized stock fstab tables matched, 24 startup entries present. No physical M14 detected.",
     "157 WSL tests passed including Core identity and startup checks. Separate target-usb experiment had 251 possible USB writers and no additions over stock. It is excluded from Core.",
     "154 WSL tests passed. Pinned OTG signature matched. Updated libsepol helper reproduced 253 possible USB writers, two added and charonservice removed. Hardware unverified.",
     "Target init probe compiled in memory only. Strict exit 255, 211 assertions. WSL 152 passed before OTG tests. Windows 153 passed, mkfs.erofs unavailable.",
@@ -188,6 +191,10 @@
     "150 host tests passed. checkvintf --target-product returned 65 per configuration. Stock M14/M17 and Core undeclared counts 7/8/13, four Core-only."
   ],
   "artifacts": [
+    "work/core02/core.json",
+    "work/core02/layout/super.raw",
+    "work/core02/SHA256SUMS.private",
+    "work/core02/system.img",
     "~/recore9/m14-lp/layout.json",
     "~/recore9/m14-vintf.json",
     "~/recore9/thermal.json",
@@ -255,7 +262,7 @@
     "D:/recore9-private/core-01/readback.json",
     "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Verify rebuilt EROFS inventory, package the private Core data image and compare the raw super readback with the DZI1 layout.",
+  "next": "Verify M14 boot-chain acceptance and recovery prerequisites for Core02. Resolve mandatory SELinux, HAL and thermal startup gates before any manual trial.",
   "avb_trial": {
     "flashable": false,
     "system_fec": true,

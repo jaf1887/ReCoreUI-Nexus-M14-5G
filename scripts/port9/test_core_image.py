@@ -1,6 +1,8 @@
 import unittest
 from core_image import identity, PROPS
-from core_pack import startup, BIN, FILES
+from core_pack import startup, BIN, FILES, mount_table, EXPECTED
+from unittest.mock import patch
+from hashlib import sha256
 
 
 class CoreImage(unittest.TestCase):
@@ -27,3 +29,19 @@ class CoreImage(unittest.TestCase):
         records["/system/bin/app_process32"] = (0o100644,)
         with self.assertRaises(ValueError):
             startup(records, vendor)
+
+    def test_first_stage(self):
+        rows = []
+        for name in sorted(EXPECTED):
+            avb = "avb=vbmeta_system" if name in ("system", "vendor") else "avb"
+            rows.append(f"{name} /{name} erofs ro wait,logical,first_stage_mount,{avb}")
+        text = "\n".join(rows)
+        with patch("core_pack.FSTAB_SHA", sha256(text.encode()).hexdigest()):
+            self.assertEqual(mount_table(text.replace(" ", "\t")+" # note"), sorted(EXPECTED))
+            with self.assertRaises(ValueError):
+                mount_table(text+"\n/data changed")
+        for invalid in (text.replace("ro ", "rw "), text.replace(",avb", ",missing"),
+                        text+"\n"+rows[0], "\n".join(rows[:-1])):
+            with patch("core_pack.FSTAB_SHA", sha256(invalid.encode()).hexdigest()):
+                with self.assertRaises(ValueError):
+                    mount_table(invalid)

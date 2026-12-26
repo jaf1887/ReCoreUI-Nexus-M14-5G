@@ -28,3 +28,15 @@ The 8,287,944,704-byte super.raw matched DZI1 geometry and all six partition has
 - `vendor.samsung.hardware.security.vaultkeeper@2.0::ISehVaultKeeper/default`
 - `vendor.samsung.hardware.tlc.iccc@1.0::ISehIccc/default`
 - `vendor.samsung.hardware.tlc.ucm@2.0::ISehUcm/default`
+
+## Core02 private assembly
+
+Run the [Core data and packaging commands](../BUILD_GUIDE.md#m14-core-private-assembly).
+The new system combines M176BXXS8DZK6 with the signed DZI1 dm0 client and
+two framework policy inputs for init fallback. All five other logical
+images are unchanged DZI1. The separate USB restriction and S23 FE features
+are excluded. See [private_core02](../BUILD_MANIFEST.json) for size and hash
+records and [assembly results](../TEST_REPORT.md#core02-assembly).
+
+Keep this image offline. Test key trust, recovery, strict policy, security
+HALs and thermal startup remain unresolved. No phone was flashed.

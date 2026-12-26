@@ -214,3 +214,17 @@ The libsepol 3.9 helper built with -Wall -Werror and reproduced the same
 argument returned file write rules on sysfs_ss_writable for init_dev_config
 and otapreopt_chroot. The removed writer was charonservice. Compiled rules
 can reflect expanded attributes. Source attribution remains open.
+
+## Core02 assembly
+
+158 WSL tests passed. The private DZK6 system with DZI1 modem client and
+target-trial framework policy passed fsck.erofs and matched 7,096 expected
+entries. All 24 selected startup files were present. Both vendor ramdisk
+fstab copies matched the installed vendor reference after whitespace and
+comment normalization. The six EROFS mounts retain stock AVB selection.
+
+The AVB test key verified the system footer and hashtree. lpmake logged a
+sparse magic warning for each raw input and exited successfully. Readback
+matched the DZI1 geometry and all six partition hashes. Independent Windows
+SHA-256 values matched for all four outputs. No M14 or ADB interface was
+detected. Physical boot, runtime encryption and hardware remain unverified.
