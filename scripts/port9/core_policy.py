@@ -46,20 +46,41 @@ def target_transform(mapping, vendor, platform, public):
     return mapped, platform.replace(donor+b"\n", b"", 1)
 
 
+USB_GRANT = (b"(allow base_typeattr_221_33_0 sysfs_ss_writable "
+             b"(file (ioctl read write getattr lock append map open watch watch_reads)))")
+
+
+def restrict_writers(vendor):
+    # Keep the existing attribute intact for all other target types and classes.
+    if vendor.splitlines().count(USB_GRANT) != 1 or b"recore_usb_writers" in vendor:
+        raise ValueError("unexpected DZI1 USB grant")
+    limited = b"\n".join((
+        b"(typeattribute recore_usb_writers)",
+        b"(typeattributeset recore_usb_writers (and (base_typeattr_221_33_0) "
+        b"(not (init_dev_config otapreopt_chroot))))",
+        USB_GRANT.replace(b" write ", b" ").replace(b" append ", b" "),
+        b"(allow recore_usb_writers sysfs_ss_writable (file (write append)))"))
+    return vendor.replace(USB_GRANT, limited, 1)
+
+
 def stage(root, dest, mode="trial"):
-    if mode not in ("trial", "target-trial"):
+    if mode not in ("trial", "target-trial", "target-usb"):
         raise ValueError("unknown overlay mode")
-    target = mode == "target-trial"
+    target = mode.startswith("target-")
     a, b = root/"m14-tree", root/"m17-fixed"
+    vendor = read(a/VENDOR, "718bc2d8903f8c63c7a40be96076f359afa49d3a75029b041cdbe855c4d45e1a")
     mapping, changed = (target_transform if target else transform)(
         read(b/MAPPING, "03bae24b625a464e141068ff8b666f71d715064f70fd39e58b95950ed0894e05"),
-        read(a/VENDOR, "718bc2d8903f8c63c7a40be96076f359afa49d3a75029b041cdbe855c4d45e1a"),
+        vendor,
         read(b/PLATFORM, "4f6ce8527bb38e8f2a9c859c2b24e08d5a5d8f3485fb13fdb67ef759213f263a"),
         read(a/PUBLIC, "cd14ee50cb3faf4fd3f4d4f1c9b664c4ea52f2d6fe146bcb932ad8f36d90dd7e"))
     if not target and USB in changed:
         raise ValueError("unresolved USB conflict")
+    outputs = [(MAPPING, mapping), (PLATFORM if target else VENDOR, changed)]
+    if mode == "target-usb":
+        outputs.append((VENDOR, restrict_writers(vendor)))
     dest.mkdir()
-    for path, data in ((MAPPING, mapping), (PLATFORM if target else VENDOR, changed)):
+    for path, data in outputs:
         out = dest/path
         out.parent.mkdir(parents=True)
         out.write_bytes(data)

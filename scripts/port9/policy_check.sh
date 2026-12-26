@@ -6,7 +6,7 @@ cd "${1:?analysis root}"
 case "${2:?stock14, stock17, mixed or trial}" in
     stock14) n=m14-tree; vendor=m14-tree ;;
     stock17) n=m17-fixed; vendor=m17-fixed ;;
-    mixed|trial|target-raw|target-trial) n=m17-fixed; vendor=m14-tree ;;
+    mixed|trial|target-raw|target-trial|target-usb) n=m17-fixed; vendor=m14-tree ;;
     *) exit 2 ;;
 esac
 s=$n/system/system/etc/selinux
@@ -20,14 +20,15 @@ test "$(cat "$v/plat_sepolicy_vers.txt")" = 33.0
 mapping=$e/mapping/33.0.cil
 policy=$v/vendor_sepolicy.cil
 plat=$s/plat_sepolicy.cil
-if [[ $2 == trial || $2 == target-trial ]]; then
+if [[ $2 == trial || $2 == target-trial || $2 == target-usb ]]; then
     tmp=$(mktemp -d)
     trap 'rm -rf -- "$tmp"' EXIT
     python3 -B "$P/core_policy.py" "$PWD" "$tmp/overlay" "$2"
     mapping="$tmp/overlay/system/system/system_ext/etc/selinux/mapping/33.0.cil"
-    if [[ $2 == target-trial ]]; then
+    if [[ $2 == target-* ]]; then
         plat="$tmp/overlay/system/system/etc/selinux/plat_sepolicy.cil"
-    else
+    fi
+    if [[ $2 != target-trial ]]; then
         policy="$tmp/overlay/vendor/etc/selinux/vendor_sepolicy.cil"
     fi
 fi

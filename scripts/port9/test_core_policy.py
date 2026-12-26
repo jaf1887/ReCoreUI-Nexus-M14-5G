@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from policy_probe import precompiled
-from core_policy import target_transform
+from core_policy import target_transform, restrict_writers, USB_GRANT
 from core_policy import NAMES, USB, transform
 
 
@@ -27,6 +27,16 @@ class CorePolicy(unittest.TestCase):
         self.assertEqual(result, platform.split(b"\n", 1)[1])
         with self.assertRaises(ValueError):
             target_transform(mapped, self.vendor, result, b"")
+
+    def test_usb_limit(self):
+        result = restrict_writers(self.vendor+USB_GRANT+b"\n")
+        self.assertTrue(result.startswith(self.vendor))
+        self.assertEqual(result.count(b"(file (write append))"), 1)
+        self.assertIn(b"(not (init_dev_config otapreopt_chroot))", result)
+        self.assertIn(USB_GRANT.replace(b" write ", b" ").replace(b" append ", b" "), result)
+        for invalid in (result, self.vendor, (USB_GRANT+b"\n")*2):
+            with self.assertRaises(ValueError):
+                restrict_writers(invalid)
 
     def test_target_product_identity(self):
         with TemporaryDirectory() as root:
