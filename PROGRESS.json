@@ -3,6 +3,7 @@
   "phase": "Core compatibility",
   "task": "M14 product policy and HAL compatibility",
   "completed": [
+    "Compared DZI1 product and unchanged vendor against DZK6, reviewed 16 security client bindings and inspected stock xHCI instructions. See TEST_REPORT.md and KNOWN_ISSUES.md.",
     "Fork",
     "Sparse checkout",
     "Samsung INS catalogue lookup",
@@ -135,9 +136,11 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "c799d4edc7bb32f077e9fdf7401206f6cdab9019",
+  "last_successful_commit": "65003bf0030f6be48a20ee354cc251469247d76e",
   "build": "Development. Private AVB trial only. No installable package.",
   "tests": [
+    "154 WSL tests passed. Pinned OTG signature matched. Updated libsepol helper reproduced 253 possible USB writers, two added and charonservice removed. Hardware unverified.",
+    "Target init probe compiled in memory only. Strict exit 255, 211 assertions. WSL 152 passed before OTG tests. Windows 153 passed, mkfs.erofs unavailable.",
     "22 WSL fixture cases passed",
     "Legacy build refused with status 2",
     "17 of 19 binary F partition descriptor checks passed. Full chain failed.",
@@ -250,7 +253,7 @@
     "D:/recore9-private/core-01/readback.json",
     "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Reproduce init policy fallback with M14 product and stock vendor. Review the four Core-only HAL diagnostics against actual client transport requirements.",
+  "next": "Trace the two additional USB writers to source attributes and compare strict conflicts against both stock policies before changing Core images.",
   "avb_trial": {
     "flashable": false,
     "system_fec": true,

@@ -400,3 +400,26 @@ Run `bash build.sh --check-heatmap ~/recore9` with llvm-objdump-23,
 lz4 and the pinned stock trees. Exit 2 flags a donor-only module name
 or an EFS mode request granting write to others. This is a standalone
 diagnostic. It does not start the service, load modules or access EFS.
+
+## Offline DZI1 product comparison
+
+From WSL at the repository root use a verified D-drive work directory.
+The analysis root must contain the pinned extractions and policy-tools.
+
+```bash
+export TMPDIR="$PWD/work" PYTHONDONTWRITEBYTECODE=1
+mkdir -p "$TMPDIR"
+python3 -B scripts/port9/otg_check.py ~/recore9
+bash scripts/port9/policy_check.sh ~/recore9 target-raw init-probe
+bash scripts/port9/policy_check.sh ~/recore9 target-trial init-probe
+bash scripts/port9/policy_check.sh ~/recore9 target-trial strict
+```
+
+Run the probes separately. Raw and strict currently fail. The trial
+changes only temporary framework inputs. See [results](TEST_REPORT.md).
+
+For a compiled policy accessible to the host, the optional third argument
+to policy_writers filters rules by concrete source. For example, run
+`policy_writers "$policy" sysfs_ss_writable init_dev_config`. Without the
+source argument it lists all possible writers. Both conditional branches
+are included. An allow rule alone does not demonstrate a device write.

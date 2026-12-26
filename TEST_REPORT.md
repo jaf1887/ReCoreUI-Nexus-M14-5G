@@ -180,3 +180,37 @@ trial exited 2. No runtime denial or physical charging test observed.
 2 on donor-only batt_heatmap and four EFS mode requests. The prior
 service_startup report remained byte-identical after sharing the newc
 iterator. Model branch cases include m14x and a17x. No hardware tests.
+
+## DZI1 product and vendor with DZK6 system
+
+The raw init probe failed at system_ext mapping 33.0.cil line 432.
+The temporary framework overlay added two heatmap declarations and
+removed the competing platform USB genfscon. The DZI1 vendor remained
+unchanged. Both stock and trial ODM precompiled policy identifiers
+differed for plat and system_ext. Both product identifiers were absent.
+
+In-memory compilation produced policy version 30 with zero permissive
+domains. Both probes labelled /bus/usb/devices sysfs_ss_writable.
+Possible file writers increased from 252 to 253, with init_dev_config
+and otapreopt_chroot added and one removed. Conditional branches count
+as possibilities. Strict compilation exited 255 with 211 assertions and
+368 distinct textual pairs, none new against trial-min-check.log.
+Keep this overlay out of images pending review.
+
+Rechecked both ARM ABIs using service_dispatch.dispatch. DZI1 uses HIDL
+getService for all four Core-only diagnostics. DZK6 uses AIDL getService
+for VaultKeeper V1 and Engmode V1, and checkService for ICCC V3 and UCM
+V1. Changing XML alone cannot reconcile these client bindings.
+
+152 WSL tests passed before adding the OTG tests and normalizing health
+inventory paths. On Windows 153 of 154 passed after those changes.
+test_filesystems could not start mkfs.erofs. The final WSL run passed all 154 tests,
+including filesystem round trips. The pinned vendor_boot OTG check matched
+the xHCI pattern. The reboot remains unverified.
+No device tests or flashable build.
+
+The libsepol 3.9 helper built with -Wall -Werror and reproduced the same
+253 possible USB writers as the original binary. Its optional source
+argument returned file write rules on sysfs_ss_writable for init_dev_config
+and otapreopt_chroot. The removed writer was charonservice. Compiled rules
+can reflect expanded attributes. Source attribution remains open.

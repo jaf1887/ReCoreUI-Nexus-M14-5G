@@ -4,6 +4,8 @@
 
 **Main development device — Samsung Galaxy M14 5G (SM-M146B, `m14x`).** Physical validation is pending. The Galaxy M17 5G supplies the intended Android 17 / One UI 9 base. The Galaxy S23 FE is a secondary donor for individually reviewed features. No flashable release. See [build checks](BUILD_GUIDE.md), [status](PROJECT_STATUS.md) and [security](SECURITY.md). The original 8.5 documentation below is historical. Do not follow its build or installation steps for this port.
 
+[Reported fixes, open bugs and M14 regression checks](KNOWN_ISSUES.md)
+
 ---
 
 <details><summary>Historical upstream 8.5 documentation</summary>

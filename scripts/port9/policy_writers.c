@@ -6,6 +6,7 @@
 static policydb_t p;
 static uint32_t file_class, write_bit, target;
 static ebitmap_t writers;
+static uint32_t explain;
 
 static int collect(avtab_key_t *key, avtab_datum_t *data, void *unused)
 {
@@ -17,6 +18,12 @@ static int collect(avtab_key_t *key, avtab_datum_t *data, void *unused)
         return -1;
     if (!ebitmap_get_bit(&p.type_attr_map[target-1], key->target_type-1))
         return 0;
+    if (explain) {
+        if (ebitmap_get_bit(&p.attr_type_map[key->source_type-1], explain-1))
+            printf("%s %s file write\n", p.p_type_val_to_name[key->source_type-1],
+                   p.p_type_val_to_name[key->target_type-1]);
+        return 0;
+    }
     return ebitmap_union(&writers, &p.attr_type_map[key->source_type-1]);
 }
 
@@ -25,7 +32,7 @@ int main(int argc, char **argv)
     policy_file_t file;
     policy_file_init(&file);
     file.type = PF_USE_STDIO;
-    if (argc != 3 || !(file.fp = fopen(argv[1], "rb")) ||
+    if ((argc != 3 && argc != 4) || !(file.fp = fopen(argv[1], "rb")) ||
         policydb_init(&p) || policydb_read(&p, &file, 0))
         return 1;
     fclose(file.fp);
@@ -33,6 +40,12 @@ int main(int argc, char **argv)
     type_datum_t *type = hashtab_search(p.p_types.table, argv[2]);
     if (!cl || !type || type->flavor != TYPE_TYPE || !p.attr_type_map)
         return 1;
+    if (argc == 4) {
+        type_datum_t *source = hashtab_search(p.p_types.table, argv[3]);
+        if (!source || source->flavor != TYPE_TYPE || !source->s.value)
+            return 1;
+        explain = source->s.value;
+    }
     perm_datum_t *perm = hashtab_search(cl->permissions.table, "write");
     if (!perm && cl->comdatum)
         perm = hashtab_search(cl->comdatum->permissions.table, "write");

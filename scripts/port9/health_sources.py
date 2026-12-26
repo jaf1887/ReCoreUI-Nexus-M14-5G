@@ -47,11 +47,11 @@ def inventory(root, temp):
         with ZipFile(apk) as z:
             report["apks"] += 1
             if any("siop_" in s.lower() or "ssrm_default" in s.lower() for s in z.namelist()):
-                report["policy_archives"].append(str(rel))
+                report["policy_archives"].append(rel.as_posix())
             if "overlay" in rel.parts:
                 report["overlays"] += 1
                 if overlay_target(z.read("AndroidManifest.xml"), temp) == "com.sec.android.sdhms":
-                    report["targeted"].append(str(rel))
+                    report["targeted"].append(rel.as_posix())
     return report
 
 

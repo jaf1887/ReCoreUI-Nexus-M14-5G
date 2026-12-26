@@ -37,21 +37,33 @@ def transform(mapping, vendor, platform, public):
             vendor.replace(b"\n"+USB+b"\n", b"\n", 1))
 
 
-def stage(root, dest):
+def target_transform(mapping, vendor, platform, public):
+    # Resolve the single overlapping genfscon on the framework side.
+    mapped, _ = transform(mapping, vendor, platform, public)
+    donor = USB.replace(b"sysfs_ss_writable", b"sysfs_usb")
+    if platform.count(donor+b"\n") != 1:
+        raise ValueError("unexpected platform USB context")
+    return mapped, platform.replace(donor+b"\n", b"", 1)
+
+
+def stage(root, dest, mode="trial"):
+    if mode not in ("trial", "target-trial"):
+        raise ValueError("unknown overlay mode")
+    target = mode == "target-trial"
     a, b = root/"m14-tree", root/"m17-fixed"
-    mapping, vendor = transform(
+    mapping, changed = (target_transform if target else transform)(
         read(b/MAPPING, "03bae24b625a464e141068ff8b666f71d715064f70fd39e58b95950ed0894e05"),
         read(a/VENDOR, "718bc2d8903f8c63c7a40be96076f359afa49d3a75029b041cdbe855c4d45e1a"),
         read(b/PLATFORM, "4f6ce8527bb38e8f2a9c859c2b24e08d5a5d8f3485fb13fdb67ef759213f263a"),
         read(a/PUBLIC, "cd14ee50cb3faf4fd3f4d4f1c9b664c4ea52f2d6fe146bcb932ad8f36d90dd7e"))
-    if USB in vendor:
+    if not target and USB in changed:
         raise ValueError("unresolved USB conflict")
     dest.mkdir()
-    for path, data in ((MAPPING, mapping), (VENDOR, vendor)):
+    for path, data in ((MAPPING, mapping), (PLATFORM if target else VENDOR, changed)):
         out = dest/path
         out.parent.mkdir(parents=True)
         out.write_bytes(data)
 
 
 if __name__ == "__main__":
-    stage(*(Path(arg) for arg in sys.argv[1:]))
+    stage(Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:])

@@ -19,14 +19,15 @@ def inspect(path, fd):
                 usb_label=label, usb_possible_file_writers=writers)
 
 
-def precompiled(framework, hardware):
+def precompiled(framework, hardware, product=None):
     candidates = [hardware/p/"etc/selinux/precompiled_sepolicy" for p in ("odm", "vendor")]
     binary = next(p for p in candidates if p.is_file())
     ids = {}
     for key, folder in [("plat", "system/system"), ("system_ext", "system/system/system_ext"),
                         ("product", "product")]:
         suffix = key + "_sepolicy_and_mapping.sha256"
-        actual = framework/folder/"etc/selinux"/suffix
+        source = product if key == "product" and product is not None else framework
+        actual = source/folder/"etc/selinux"/suffix
         expected = binary.with_name(binary.name + "." + suffix)
         if not actual.exists() and not expected.exists():
             ids[key] = "both absent"
@@ -59,7 +60,7 @@ def probe(framework, hardware, files):
                 raise ValueError("unexpected policy version or permissive types")
             return dict(counter_probe=inspect_counter(policy, framework, hardware, path, fd),
                         strict_policy_verified=False)
-        return dict(precompiled=precompiled(framework, hardware),
+        return dict(precompiled=precompiled(framework, hardware, Path(os.getenv("RECORE_PRODUCT_ROOT", str(framework)))),
                     init_probe=inspect(path, fd))
     finally:
         os.close(fd)
