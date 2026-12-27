@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import stat
 from struct import unpack_from
 import subprocess
 import sys
@@ -14,6 +15,7 @@ from zipfile import ZipFile
 from avb_trial import digest
 from apex_scan import payload
 from metadata import inventory
+import core_art
 
 DECLARATIONS = "56b779d893fb902838889775189dededbf0322a8308bec2ba3b2dab23c20d0a4"
 
@@ -135,6 +137,28 @@ def check_payloads(system, modules):
                     raise ValueError("APEX extraction mismatch " + src + "/" + rel)
 
 
+def system_provider(system, path, records, checked):
+    file = system/path[1:]
+    if not file.resolve(strict=True).is_relative_to(system) or file.parent.resolve() != file.parent:
+        raise ValueError("external or redirected Core path " + path)
+    mode, *_, expected = records[path]
+    if stat.S_ISLNK(mode):
+        # Both DZK6 ISAs link to one VDEX in the parent framework directory.
+        if (not re.fullmatch(r"/system/framework/arm(?:64)?/boot[\w.-]*\.vdex", path)
+                or not file.is_symlink() or str(file.readlink()) != "../"+file.name
+                or sha256(bytes(file.readlink())).hexdigest() != expected):
+            raise ValueError("unexpected Core VDEX link " + path)
+        target = "/system/framework/"+file.name
+        return system_provider(system, target, records, checked)
+    if not stat.S_ISREG(mode) or file.is_symlink() or not file.is_file():
+        raise ValueError("invalid Core file type " + path)
+    if path not in checked:
+        if digest(file) != expected:
+            raise ValueError("Core inventory mismatch " + path)
+        checked.add(path)
+    return file
+
+
 def audit(root, data):
     system, apex = root/"m17-fixed/system", root/"m17-fixed-apex-check"
     records = inventory(data/"system.rebuilt")
@@ -160,18 +184,19 @@ def audit(root, data):
                 raise ValueError("external APEX file")
             modules.setdefault(src, {})[path.split("/", 3)[3]] = file
             return file
-        file = system/path[1:]
-        if path not in checked:
-            if not file.resolve(strict=True).is_relative_to(system) or digest(file) != records[path][-1]:
-                raise ValueError("Core inventory mismatch " + path)
-            checked.add(path)
-        return file
+        return system_provider(system, path, records, checked)
 
     paths = ["/system/etc/classpaths/"+f for f in ("bootclasspath.pb", "systemserverclasspath.pb")]
     paths += sorted("/apex/"+p.relative_to(apex).as_posix() for p in apex.glob("*/etc/classpaths/*.pb"))
     selected = []
+    boot_order = []
     for path in paths:
-        selected.extend(entries(provider(path).read_bytes(), path.endswith("/bootclasspath.pb")))
+        rows = list(entries(provider(path).read_bytes(), path.endswith("/bootclasspath.pb")))
+        selected.extend(rows)
+        if path.startswith("/apex/com.android.art/"):
+            boot_order[0:0] = rows
+        else:
+            boot_order.extend(rows)
     if len(set(selected)) != len(selected) or REQUIRED.keys() - set(selected):
         raise ValueError("duplicate or missing critical classpath provider")
     signature = sha256(json.dumps(selected).encode()).hexdigest()
@@ -190,7 +215,8 @@ def audit(root, data):
                 if owner == path and any(("L"+n+";").encode() not in definitions for n in names):
                     raise ValueError("missing startup class " + path)
     check_payloads(system, modules)
-    return dict(fragments=len(paths), jars=len(jars), groups=dict(Counter(k for k, _ in selected)),
+    art = core_art.audit(root, boot_order, provider, records)
+    return dict(art=art, fragments=len(paths), jars=len(jars), groups=dict(Counter(k for k, _ in selected)),
                 apex_containers=len(modules), apex_files=sum(map(len, modules.values())),
                 critical_classes=sum(map(len, REQUIRED.values())), runtime_verified=False,
                 declarations_sha256=signature)

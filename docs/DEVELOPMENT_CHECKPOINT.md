@@ -98,3 +98,11 @@ sections of services.jar. 171 Linux tests passed.
 The declaration digest pins this donor scan. It does not establish the
 runtime class loader order, compiled ART image compatibility, successful
 service initialization or hardware boot.
+
+## ART comparison
+
+Ran python3 -B scripts/port9/core_classpath.py ~/recore9 work/core02 and
+the Linux suite (175 passed). DZI1 and DZK6 ISA settings match. Verified
+56 boot JARs, 62 DEX records per ABI, 78 arm and 394 arm64 ODEX contexts,
+seven platform server preopts and DEX inputs for SystemUI, Settings,
+Setup Wizard and Home. Runtime and physical boot remain untested.
