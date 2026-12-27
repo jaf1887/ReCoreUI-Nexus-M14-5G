@@ -2,7 +2,7 @@
 
 **Engineered Beyond Stock.**
 
-Use **ReCoreUI Nexus** for the project, **ReCoreUI Nexus 9.0 Core** for the planned baseline and **ReCoreUI Nexus 9.0 Ultra** for the target release. Keep the development label visible until release criteria are met.
+Use **ReCoreUI Nexus** for the project, **ReCoreUI Nexus 9.0 Core** for the first stable release target and **ReCoreUI Nexus 9.0 Ultra** for the deferred feature profile. Keep the development label visible until release criteria are met.
 
 | Asset | Use |
 | --- | --- |
@@ -20,4 +20,4 @@ Midnight Black `#0B1120` and White `#FFFFFF` provide the backgrounds. Electric B
 - About Phone and build display properties require review against the real M17 framework. The inherited 8.5 build variables, Samsung identifiers, CSC keys and package names remain unchanged.
 - The SVG and PNG artwork is for documentation. Boot logos, animations, QMG assets and partition images require separate format, size, recovery and physical boot validation.
 
-The historical branch `9.0-m17-ultra` is preserved. The tag `backup/pre-nexus-20261214` captures the source immediately before the rebrand, including the locally completed Core pipeline. The previous ROM upload workflows remain available in history. Nexus CI runs host checks only.
+The `9.0-m17-ultra` branch also carries the private Core experiment. Its name predates the decision to defer Ultra. The tag `backup/pre-nexus-20261214` captures the source immediately before the rebrand, including the locally completed Core pipeline. The previous ROM upload workflows remain available in history. Nexus CI runs host checks only.

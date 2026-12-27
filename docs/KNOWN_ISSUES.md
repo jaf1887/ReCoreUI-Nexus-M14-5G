@@ -2,10 +2,13 @@
 
 | Finding | Consequence | Next evidence |
 | --- | --- | --- |
-| The M17 INS catalogue lists `M176BXXS8DZK6`, but its payload has not been inspected. | The proposed Android 17 framework cannot yet be evaluated. | Authorised archive, independent digest and extracted properties |
+| The [DZK6 extraction](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/FIRMWARE_MANIFEST.json) confirms Android 17, SDK 37 and One UI 9. Independent publisher digests remain unavailable. | Input provenance is incomplete. | Authenticate the M14 and M17 inputs before release. |
+| [Core02 startup checks](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-startup-graph) leave the `init_dev_config` path unresolved. | Static analysis cannot confirm service startup. | Resolve the property and check privileged permissions for retained M14 product apps. |
+| The [VINTF comparison](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#readback-and-remaining-failures) found four extra undeclared security interfaces on Core. Strict SELinux checks also failed. | Samsung services and enforcement remain unverified. | Reconcile the service bindings and validate strict policy without weakening protections. |
+| M14 and M17 health services differ in sensor selection and battery access. | Charging and thermal behaviour are unknown. | Validate M14 policy, SSRM, sensor readings and charging against stock. |
+| [Core02 uses test signing metadata](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-boot-metadata). | Offline hash checks cannot establish bootloader trust or safe recovery. | Verify signing trust and a complete recovery path before device tests. |
 | Stock regional images `prism` and `optics` fail AVB data checks at block zero in both F and G samples. | Neither sample is approved as recovery media. | Resolve the disagreement without suppressing verification. See [security findings](../SECURITY.md). |
 | The handset’s exact build and board revision remain unconfirmed. | The Indian binary F sample is a provisional reference. | Confirm model, active CSC, build and revision without collecting personal identifiers. |
-| The inspected S23 FE software runs Android 16. | Its packages cannot be assumed compatible with One UI 9. | Compare dependencies and test each feature after Core. |
 | No Nexus image has been flashed or booted. | Hardware, performance, battery life and installation remain unverified. | Controlled testing on an authorised M14 after recovery and static checks |
 
 ## Regression candidates

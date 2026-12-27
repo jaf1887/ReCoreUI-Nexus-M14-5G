@@ -1,21 +1,24 @@
 # Development roadmap
 
-**Current stage · Development**
-The goal is ReCoreUI Nexus 9.0 Ultra. No release date is set.
+**27 December 2026 · Stable Core is the first release target.** Core02 is a private development image. Release timing depends on stability testing and recovery verification.
 
 | Stage | Evidence needed to advance | State |
 | --- | --- | --- |
-| Reference | Repeat M14 extraction, record geometry and establish native and thermal baselines | Stock analysis completed. CSC investigation open. |
-| Donor comparison | Verify the M17 archive, identity, framework, interfaces and group capacity | Awaiting archive |
-| Core · Alpha | Build reproducible M14 images and package with verified model, size, integrity and recovery checks | Pending |
-| Bootable Alpha | Demonstrate first boot, setup and repeated restarts on the physical M14 | Pending |
-| Beta | Validate camera, radio, audio, USB, encryption, sensors, power, SSRM and charging | Pending |
-| Ultra integration | Test one optional feature at a time against Core, with a removal path and resource measurements | Pending |
+| M14 reference | Reproduce extraction and verify the hardware baseline and recovery inputs | Six images reproduced. CSC integrity and exact handset revision open. |
+| M17 comparison | Confirm identity, provenance, interfaces and partition fit | DZK6 extracted. Publisher authentication and interface checks open. |
+| Core02 assembly | Fit the rebuilt system and five M14 partitions into the stock layout | [Offline readback passed](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/TEST_REPORT.md#core02-assembly) |
+| Startup and compatibility | Review product permissions, init, VINTF, strict SELinux policy and thermal services | [Host checks in progress](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#art-comparison) |
+| Core Alpha | Verify reproducibility, signing trust, installer, encryption and recovery | Blocked |
+| Bootable Alpha | Demonstrate first boot, setup and repeated restarts on the physical M14 | Untested |
+| Beta | Validate cameras, radio, audio, USB, sensors, power, SSRM and charging | Pending |
 | Release candidate | Resolve critical defects and repeat regression, recovery, performance and battery tests | Pending |
-| Stable | Complete physical acceptance and publish source provenance, limitations and release hashes | Pending |
+| Stable Core | Complete [physical acceptance and release review](RELEASE_CHECKLIST.md), publish provenance, limitations and hashes | Unscheduled |
 
-No optional feature may displace the target thermal or charging controls. See the [compatibility matrix](../COMPATIBILITY_MATRIX.md), [feature assessment](../GALAXY_AI_COMPATIBILITY.md) and [progress tracker](../PROGRESS.json).
+## After stable Core
 
-[Revamp stability and blur integration review](roadmap/REVAMP_8_5_INTEGRATION.md): run static compatibility triage before any adoption; complete Core hardware acceptance before optional features.
+- **Ultra and S23 FE Galaxy AI** are deferred. Evaluate [each candidate](../GALAXY_AI_COMPATIBILITY.md) separately for compatibility, resource cost and rollback.
+- **[Nexus Camera Control](roadmap/NEXUS_CAMERA_CONTROL.md)** remains a future experiment. Verify fingerprint events and biometric safety before considering integration.
 
-The source-only Core input stage now supports verified offline partition staging after donor comparison. The actual migration stage is blocked until the pinned M17 archive and target reference are available; the staged logical copies must never be flashed.
+Neither feature blocks Core. Keep the M14 thermal and charging protections intact. Review [Revamp changes](roadmap/REVAMP_8_5_INTEGRATION.md) against the target before adopting them.
+
+[Project status](../PROJECT_STATUS.md) · [Compatibility matrix](../COMPATIBILITY_MATRIX.md) · [Progress tracker](../PROGRESS.json)

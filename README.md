@@ -24,9 +24,15 @@
 ReCoreUI Nexus is an independent firmware project for the **Samsung Galaxy M14 5G**. It builds on [ReCoreUI-Revamp](https://github.com/Abhinav-Sharmaaaa/ReCoreUI-Revamp) and the original ReCoreUI framework. The engineering question is whether a newer Samsung operating system can work with the M14’s existing kernel, hardware services and safety controls.
 
 > [!IMPORTANT]
-> **Development only. No flashable release exists.** ReCoreUI Nexus 9.0 Ultra is the target release. The build badge covers source checks on a Linux host. No Nexus build has booted on a physical M14.
+> **Development only · 27 December 2026 · Do not flash.** The first release target is **ReCoreUI Nexus 9.0 Core**, a stable One UI 9 port for the Galaxy M14 5G. There is no installable ROM or scheduled release date. Physical boot and recovery remain unverified.
 
-## What works today
+## Latest progress
+
+The [Core02 experiment](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-private-assembly) on `9.0-m17-ultra` fits the M14 partition layout. All six partition hashes matched on readback. The [latest Linux test report](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#art-comparison) records **175 passing tests** covering host-side work, including Android Runtime checks for ARM and ARM64.
+
+The private image uses test signing metadata. The source badge above covers `9.0-nexus` only. See [project status](PROJECT_STATUS.md) for the remaining checks and [changelog](CHANGELOG.md) for dated updates.
+
+## M14 stock reference
 
 The repository can inspect a firmware archive, recover its logical partitions and check dependencies without writing to a phone. The full stock control used the Indian M14 binary F reference `M146BXXSFDZI1`.
 
@@ -43,10 +49,10 @@ The repository can inspect a firmware archive, recover its logical partitions an
 | Role | Device | Engineering decision |
 | --- | --- | --- |
 | Sole development target | Galaxy M14 5G · `SM-M146B` · `m14x` | Retain the kernel, vendor interfaces, display, radio, battery and thermal controls. Physical validation is pending. |
-| Planned system donor | Galaxy M17 5G · `SM-M176B` · `a17x` | Samsung lists Android 17 and One UI 9. The archive is still needed to test compatibility. |
-| Optional feature donor | Galaxy S23 FE · `SM-S711B` · `r11s` | The inspected reference runs Android 16. Assess each feature separately after Core works. |
+| Core02 system donor | Galaxy M17 5G · `SM-M176B` · `a17x` | The extracted DZK6 system reports Android 17, SDK 37 and One UI 9. Core02 keeps the M14 product partition. |
+| Deferred feature donor | Galaxy S23 FE · `SM-S711B` · `r11s` | The Android 16 reference remains isolated. Galaxy AI is deferred to a later release. |
 
-**Core** is the proposed baseline for boot, calls, cameras, encryption, charging and thermal tests. **Ultra** will add only features with evidence that their dependencies, permissions and hardware requirements are satisfied. No Galaxy AI feature has been demonstrated on the target.
+**Ultra**, S23 FE Galaxy AI and [fingerprint camera controls](docs/roadmap/NEXUS_CAMERA_CONTROL.md) are outside the stable Core release criteria. No Galaxy AI feature has been demonstrated on the target.
 
 [Hardware matrix](COMPATIBILITY_MATRIX.md) · [Thermal policy](SSRM_ANALYSIS.md) · [Galaxy AI assessment](GALAXY_AI_COMPATIBILITY.md) · [Firmware references](FIRMWARE_MANIFEST.json)
 
@@ -73,10 +79,9 @@ Never use a donor bootloader, modem, partition table or EFS on the M14. Keep the
 
 ## What comes next
 
-1. Verify the exact M17 firmware and compare it with the M14 hardware interfaces.
-2. Build Core and check filesystem sizes, security policy, encryption and recovery.
-3. Test on the M14 under controlled conditions. Measure boot time, heat and battery use against stock.
-4. Evaluate Ultra additions individually and retain a rollback path for each.
+1. Check Android 17 privileged permissions for the retained M14 product apps in a separate candidate.
+2. Resolve startup, hardware interface, SELinux and thermal policy issues. Verify the signing chain, stock recovery and rollback path.
+3. Test boot, calls, cameras, encryption, charging and sustained stability on the physical M14 before considering a stable release.
 
 See the [development roadmap](docs/ROADMAP.md) for acceptance criteria. Contributions should include a reproducible test, the affected model and a clear account of what changed. Start with the [contributor guide](CONTRIBUTING.md).
 

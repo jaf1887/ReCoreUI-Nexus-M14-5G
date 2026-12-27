@@ -2,7 +2,7 @@
 
 # Can a newer operating system run safely on the Galaxy M14 5G?
 
-ReCoreUI Nexus investigates that question using the Samsung Galaxy M14 5G as a fixed hardware target. Its proposed operating system comes from the Galaxy M17 5G. Samsung lists Android 17 and One UI 9 for that model. The current work establishes a stock reference against which a future port can be tested.
+ReCoreUI Nexus investigates that question using the Samsung Galaxy M14 5G as a fixed hardware target. The private Core02 image pairs the Galaxy M17 5G Android 17 system with five M14 logical partitions. The M14 stock reference provides a baseline for comparison.
 
 ## The computer science problem
 
@@ -26,7 +26,7 @@ Three examples illustrate the engineering work.
 
 The M14 stock partition group allows 8,283,750,400 bytes. It uses 7,852,240,896 bytes. Subtraction gives **431,509,504 bytes** of nominal space. The S23 FE reference alone uses 9,849,319,424 bytes in its group.
 
-Copying that layout would exceed the M14 limit. This simple calculation rules out one approach before any phone is put at risk. It also explains why Ultra features must be evaluated individually. The M17 layout remains unmeasured.
+Copying that layout would exceed the M14 limit. This simple calculation rules out one approach before any phone is put at risk. It also explains why Ultra features must be evaluated individually. The unmodified M17 system and product also exceed the M14 budget. Core02 fits by rebuilding the system and retaining the M14 product partition.
 
 ## How to demonstrate the work
 
@@ -36,4 +36,4 @@ This demonstrates Python and shell programming, binary formats, graphs, reproduc
 
 ## Current conclusion
 
-The stock reference can be analysed reproducibly. Whether the proposed M17 system can run on the M14 remains open. The next experiment requires the genuine donor archive. Boot, camera, call, encryption and thermal tests follow only after static checks and recovery preparation.
+The stock reference can be analysed reproducibly. Whether the proposed M17 system can run on the M14 remains open. The [next experiment](../PROJECT_STATUS.md) checks Android 17 privileged permissions for retained M14 apps. Boot, camera, call, encryption and thermal tests follow only after static checks and recovery preparation.

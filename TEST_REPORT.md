@@ -1,7 +1,24 @@
 # Development evidence
+
+## Core02 progress · 27 December 2026
+
+The following results come from the [port branch at 7870af0](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md). Counts are successive suite totals.
+
+| Check | Result | Limit |
+| --- | --- | --- |
+| [Assembly](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/TEST_REPORT.md#core02-assembly) | 158 tests passed. The system matched 7,096 entries and all six partition hashes matched on readback. | Private image only |
+| [Boot metadata](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-boot-metadata) | 161 tests passed. Both metadata files agreed with the logical footers. | Test signer trust and recovery unverified |
+| [Init graph](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-startup-graph) | 167 tests passed. The scan selected 229 services across 213 scripts. | Eleven unresolved paths, including a property dependency for `init_dev_config` |
+| [Java startup](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-java-startup-providers) | 171 tests passed. SDK 37 startup lists referenced 89 distinct JARs. | Runtime service initialisation untested |
+| [Android Runtime](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#art-comparison) | 175 tests passed. Checks covered 56 boot JARs, 62 DEX records per ABI and startup apps on ARM and ARM64. | No physical boot evidence |
+
+The default branch passed [source and fixture checks](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/50890247707) at `fc9db74`. The separate [26 December kernel comparison](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/51954446587) failed at the asset verification and comparison step. Neither workflow runs the private ROM on hardware.
+
+## Earlier stock and fixture tests
+
 Ubuntu 22.04 WSL2, Python 3.10.6. Six unittest cases passed with bash build.sh --check-port9. Synthetic archive checks include digest mismatch, unsafe paths, absent containers, wrong model and repeat output. Property rejection and profile separation passed. Synthetic EROFS and EXT4 round trips through sparse and LZ4 passed with byte comparison. Unknown images and insufficient capacity rejected. bash -n build.sh passed. Default entry returned 2.
 
-No physical testing. Pending first boot, setup, reboot cycles, display and touch, fingerprint, camera and recording, audio, calls, mobile data, Wi-Fi, Bluetooth, OTG, charging, sleep, thermal readings, SSRM, Samsung apps, AI and long-duration stability.
+No physical testing. Pending first boot, setup, reboot cycles, display and touch, fingerprint, camera and recording, audio, calls, mobile data, Wi-Fi, Bluetooth, OTG, charging, sleep, thermal readings, SSRM, Samsung apps and long-duration stability. Galaxy AI testing is deferred.
 
 ## Binary F intake
 All ten host cases passed after adding metadata corruption, range, overlap, group overflow, extent reconstruction and Odin trailer tests. On the local M146BXXSFDZI1 ZIP, all five Odin trailers and ZIP CRCs passed. SHA-256 was computed locally and verified on a second read. No independent publisher digest was available. Neither physical boot nor AVB trust has been established.

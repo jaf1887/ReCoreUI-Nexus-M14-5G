@@ -27,11 +27,11 @@ Samsung release records establish OS families only. Upstream m14x configuration 
 | Data | F2FS with v2 inline wrapped-key file encryption and wrapped-key metadata encryption | Preserve fstab and validate KeyMint physically |
 | Power | AIDL IPower 2, HIDL thermal 1.0 and 2.0 | Preserve target and test physically |
 
-The older S711BXXSIGZH9 reference uses s5e9925, device r11s and a 12,002,000,896-byte group including optics and prism. Its 9,849,319,424 bytes of used extents exceed the M14 group. Its partition layout cannot be reused. No M17 image has been measured.
+The older S711BXXSIGZH9 reference uses s5e9925, device r11s and a 12,002,000,896-byte group including optics and prism. Its 9,849,319,424 bytes of used extents exceed the M14 group. Its partition layout cannot be reused. The [Core02 experiment](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#core02-private-assembly) fits a rebuilt M17 DZK6 system alongside the five remaining M14 partitions. Its offline readback establishes layout and hash consistency only.
 
 ## Selected device manifest declarations
 
-These entries precede SKU selection and override resolution. M17 remains unmeasured. Keep M14 implementations and validate the M17 framework against them.
+These entries precede SKU selection and override resolution. The table compares the original M14 and S23 FE samples. See [open issues](docs/KNOWN_ISSUES.md) for the M17 interface comparison. Keep M14 implementations and validate the M17 framework against them.
 
 | HAL | M14 F | S23 FE GZH9 |
 |---|---|---|

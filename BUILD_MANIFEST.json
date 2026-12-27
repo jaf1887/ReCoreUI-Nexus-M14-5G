@@ -20,6 +20,6 @@
     "Ultra": "ReCoreUI Nexus 9.0 Ultra"
   },
   "project": "ReCoreUI Nexus",
-  "target_release": "ReCoreUI Nexus 9.0 Ultra",
+  "target_release": "ReCoreUI Nexus 9.0 Core",
   "package_name_template": "ReCoreUI-Nexus-9.0-{profile}-SM-M146B-{revision}.zip"
 }

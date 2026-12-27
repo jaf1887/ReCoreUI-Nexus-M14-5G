@@ -10,21 +10,24 @@
 - Maintainer/reviewer:
 - Evidence links (CI, reports, redacted logs):
 
-## Required gates
+## Required gates for stable Core
 
 - [ ] Verify exact source revisions, original notices, dependency licensing and redistribution rights.
-- [ ] Obtain authorised M17 firmware and trusted digest; confirm donor identity, partition sizes and compatibility.
+- [ ] Verify M17 provenance against an independently trusted digest. Confirm donor identity, partition sizes and compatibility for this candidate.
 - [ ] Resolve outstanding CSC AVB integrity failures without suppressing checks.
 - [ ] Pass source fixtures, static checks and Core build; record exact manifest and output checksums.
 - [ ] Verify AVB, SELinux, encryption, thermal/charging protections, installer and recovery independently.
 - [ ] Verify a safe recovery/restore route and offline backups before any separately authorised device test.
 - [ ] Document real-device boot and hardware tests: storage, display/touch, radio/calls/data, Wi-Fi/Bluetooth, audio, camera, fingerprint, charging and thermal behaviour.
 - [ ] Compare repeated reboot/suspend and sustained-load stability to an appropriate baseline.
-- [ ] Review USB OTG, SSRM, Apktool and blur candidates using the [Revamp acceptance gates](roadmap/REVAMP_8_5_INTEGRATION.md); record exact device and firmware evidence before calling upstream fixes resolved.
-- [ ] Evaluate Ultra and Galaxy AI additions individually after Core passes. Record feature-specific dependencies, actual results and rollback.
-- [ ] Keep fingerprint camera control in the future-feature backlog until independently verified.
+- [ ] Check privileged app permissions, init service paths, VINTF and strict SELinux policy for the mixed M17 system and M14 product.
+- [ ] Verify USB OTG and SSRM on the target. Use the [Revamp acceptance criteria](roadmap/REVAMP_8_5_INTEGRATION.md) for any adopted changes.
 - [ ] Prepare accurate release notes, checksums, known limitations, licence notices and validated recovery guidance.
 - [ ] Obtain explicit maintainer go/no-go decision with links to evidence.
+
+## Deferred work
+
+Ultra, S23 FE Galaxy AI, the optional blur slider and [fingerprint camera control](roadmap/NEXUS_CAMERA_CONTROL.md) are outside Core acceptance. Evaluate each proposed addition separately after stable Core, with dependency checks, physical tests and a rollback plan.
 
 ## Verification record
 

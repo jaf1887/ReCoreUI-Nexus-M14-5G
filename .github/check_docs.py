@@ -80,7 +80,8 @@ if __name__ == "__main__":
     build = json.loads((ROOT / "BUILD_MANIFEST.json").read_text())
     progress = json.loads((ROOT / "PROGRESS.json").read_text())
     require(build["project"] == "ReCoreUI Nexus" and build["target"] == "m14x", "identity mismatch")
-    require(build["display_names"]["Ultra"] == build["target_release"], "release label mismatch")
+    require(build["display_names"]["Core"] == build["target_release"] == progress["target_release"],
+            "Core release target mismatch")
     require(progress["rebrand"]["repository"] + "/actions/workflows/port9.yml/badge.svg?branch=" +
             progress["branch"] in readme, "wrong CI badge")
     print(f"Checked {len(DOCS)} Markdown files, {count} link and image references, artwork and metadata.")

@@ -1,6 +1,18 @@
 # ReCoreUI Nexus changelog
 
-## Unreleased · Nexus identity
+## Unreleased · ReCoreUI Nexus 9.0 Core
+
+### 27 December 2026
+
+- [Core02 startup checks](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#art-comparison) now cover ART inputs and startup apps for ARM and ARM64. The development branch reports 175 passing Linux tests. Physical boot remains unverified.
+- Next step on the port branch is to review Android 17 privileged permissions for M14 product apps.
+
+### 26 December 2026
+
+- [Private Core02 assembly](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/TEST_REPORT.md#core02-assembly) combined the rebuilt M17 DZK6 system with five stock M14 DZI1 partitions. Offline readback matched all six hashes. Boot metadata, init and Java startup checks followed. No installable ROM was released.
+- Prioritised a stable Core port. Deferred Ultra and S23 FE Galaxy AI to a later release. No release date has been set.
+
+## Earlier Nexus development
 
 - Added pinned M17 catalogue archive checks and a verified offline Core logical-input staging command with role separation, aligned capacity and digest checks. Staging is not a complete ROM or flashable output.
 

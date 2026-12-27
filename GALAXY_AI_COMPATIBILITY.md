@@ -1,4 +1,9 @@
-# Secondary donor quarantine
+# Galaxy AI compatibility
+
+**Deferred until after stable Core.** The S23 FE donor is excluded from Core02 and the [Core release checklist](docs/RELEASE_CHECKLIST.md) does not require Galaxy AI.
+
+## Secondary donor quarantine
+
 Samsung INS lists S711BXXSKGZK1 on Android 16. No donor package presence, offline functionality, entitlement, RAM cost or service access has been established. All below require additional development and remain disabled.
 - Writing, chat, calls, Live Translate, Interpreter and conversation translation
 - Notes, browsing, transcription, formatting, grammar, summaries, AI Select, semantic search and suggestions

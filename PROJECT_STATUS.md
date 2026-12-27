@@ -1,15 +1,26 @@
-# ReCoreUI Nexus 9.0 Ultra
+# ReCoreUI Nexus 9.0 Core
 
-**Development · Galaxy M14 5G · SM-M146B**
+**27 December 2026 · Galaxy M14 5G (SM-M146B) · Development only**
 
-The binary F control run completed on Linux. It reproduced six logical image hashes and found candidate libraries for the stock hardware services. The [test report](TEST_REPORT.md) records what was measured. The regional `prism` and `optics` integrity failures still prevent acceptance of the complete stock reference.
+Core02 fits the M14 storage layout and passed offline readback. **Do not flash.** No physical boot, working recovery path or release date has been confirmed.
 
-Samsung lists One UI 9 for the [M17 INS build](https://doc.samsungmobile.com/SM-M176B/035791251015/eng.html). The archive is still needed for donor analysis. The local S23 FE reference uses Android 16 and remains isolated. The handset’s full build and board revision are unconfirmed.
+## What changed
 
-No Core or Ultra image has been built, released or physically tested. The source workflow runs synthetic tests. It does not upload firmware.
+| Milestone | Recorded evidence |
+| --- | --- |
+| M17 system inspected | [M176BXXS8DZK6](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/FIRMWARE_MANIFEST.json) reports Android 17, SDK 37 and One UI 9. Independent publisher authentication remains open. |
+| Core02 assembled privately | The rebuilt DZK6 system uses the M14 modem client and trial framework policy. The other five logical partitions remain stock M146BXXSFDZI1. The [build record](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/BUILD_MANIFEST.json) reports an 8,287,944,704-byte raw super image. |
+| Offline readback passed | [All six partition hashes and the M14 layout matched](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/TEST_REPORT.md#core02-assembly). The stock and test signers differ. |
+| Startup checks extended | The [development checkpoint](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/blob/7870af036adb78d9e0d01d4851fe7410caf88b3e/docs/DEVELOPMENT_CHECKPOINT.md#art-comparison) records 175 passing Linux tests, including checks of ARM and ARM64 startup inputs. Runtime behaviour remains unknown. |
 
-[Project overview](docs/PROJECT_OVERVIEW.md) · [Open issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Progress](PROGRESS.json) · [Release readiness checklist](docs/RELEASE_CHECKLIST.md) · [Maintainer guide](docs/MAINTAINER_GUIDE.md)
+These results come from [the port branch at `7870af0`](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/commit/7870af036adb78d9e0d01d4851fe7410caf88b3e). The default branch, `9.0-nexus`, contains the public tracker and source checks. Its [staging command](BUILD_GUIDE.md#stage-verified-core-migration-inputs) prepares inputs only. The [Revamp review](docs/roadmap/REVAMP_8_5_INTEGRATION.md) tracks separate upstream work. USB OTG and SSRM still need device testing.
 
-[Revamp integration review](docs/roadmap/REVAMP_8_5_INTEGRATION.md): newer upstream Apktool improvements and isolated blur references added; static compatibility triage available. USB, SSRM and optional features are unverified on Nexus.
+## Next work
 
-The [Core input staging command](BUILD_GUIDE.md#stage-verified-core-migration-inputs) is implemented and fixture-tested. The M17 archive is still missing from this workspace. Staging has not been executed with real donor firmware. Previous [Revamp source CI](https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/50647102754) passed; no physical validation is implied.
+Check Android 17 privileged permissions for the retained M14 product apps in a separate candidate. Keep Core02 as the comparison point. Then resolve the [open issues](docs/KNOWN_ISSUES.md), including startup paths, Samsung hardware interfaces, strict SELinux policy, charging and thermal behaviour, verified boot and recovery. Confirm the handset build and board revision before physical testing.
+
+## Release scope
+
+The first target is a stable Core port. The 26 December roadmap decision defers Ultra and the S23 FE Galaxy AI donor to a later release. [Nexus Camera Control](docs/roadmap/NEXUS_CAMERA_CONTROL.md) also stays in the backlog. Neither is required for Core acceptance.
+
+[Roadmap](docs/ROADMAP.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [Test report](TEST_REPORT.md) · [Progress data](PROGRESS.json) · [Maintainer guide](docs/MAINTAINER_GUIDE.md)
