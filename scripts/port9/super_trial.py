@@ -28,7 +28,7 @@ def verify(stream, stock, hashes):
         require(check.hexdigest() == hashes[name], "readback mismatch " + name)
 
 
-def build(base, trial, out):
+def build(base, trial, out, *, core03=False):
     source = base / "m14-lp"
     lp = source / "layout.json"
     require(digest(lp) == "e31c7b906c676a96729eca7be55be62bcf1a6647fc7c81e5be7bb2788b533a6e",
@@ -36,6 +36,7 @@ def build(base, trial, out):
     stock = json.loads(lp.read_text())
     report = json.loads((trial / "trial.json").read_text())
     require(report["system_fec"] is True and report["flashable"] is False, "wrong trial")
+    require(("product.img" in report["sha256"]) == core03, "product profile mismatch")
     out.mkdir(parents=True, exist_ok=False)
     image = out / "super.raw"
     args = ["lpmake", "--device-size", str(stock["capacity"]), "--metadata-size",
@@ -44,8 +45,9 @@ def build(base, trial, out):
             "--output", image]
     hashes = {}
     for name, part in stock["partitions"].items():
-        path = (trial if name == "system" else source) / (name + ".img")
-        hashes[name] = report["sha256"][path.name] if name == "system" else part["sha256"]
+        changed = name == "system" or (core03 and name == "product")
+        path = (trial if changed else source) / (name + ".img")
+        hashes[name] = report["sha256"][path.name] if changed else part["sha256"]
         require(path.stat().st_size == part["bytes"], "wrong partition size")
         args.extend(["--partition", f'{name}:readonly:{part["bytes"]}:group_basic',
                      "--image", f"{name}={path}"])

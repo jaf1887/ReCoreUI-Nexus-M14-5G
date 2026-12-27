@@ -106,3 +106,33 @@ the Linux suite (175 passed). DZI1 and DZK6 ISA settings match. Verified
 56 boot JARs, 62 DEX records per ABI, 78 arm and 394 arm64 ODEX contexts,
 seven platform server preopts and DEX inputs for SystemUI, Settings,
 Setup Wizard and Home. Runtime and physical boot remain untested.
+
+## Core03 product experiment
+
+DZI1 vendor enforces privileged permission rules. The DZK6 framework
+declares 437 permissions with the privileged flag. Scanning direct
+requests in all 15 top-level DZI1 product privileged APKs at SDK 37
+found three gaps against product permission XML. The GMS keyguard
+request starts at SDK 36. The Search requests have no max SDK limit.
+The DZK6 product XML grants all three, but the target APK versions
+differ. Signer verification for Velvet with the local Java verifier
+was inconclusive. Core03 explicitly denies the following requests
+pending runtime evidence and keeps every existing permission rule.
+
+- Google Play services and Google Search request SUBSCRIBE_TO_KEYGUARD_LOCKED_STATE.
+- Google Search also requests EXECUTE_APP_FUNCTIONS.
+
+This can limit lock screen integrations and app actions. This static
+comparison does not model effective role grants, known certificates,
+implicit permissions or package updates. It establishes neither a
+confirmed boot crash nor successful PackageManager startup. The nested
+AndroidPlatformServices sidecar is outside the top-level APK count.
+Core02 remains available as the unmodified product control.
+
+Rebuild from WSL using a fresh D output and the original private key.
+
+~~~sh
+export TMPDIR="$PWD/work" PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s scripts/port9
+bash build.sh --core03 ~/recore9 work/core02 work/NEW ~/recore9/build/avb_keys/test_key.pem
+~~~

@@ -44,20 +44,20 @@ def routes(normal, recovery, records):
     return dict(normal=a["system"], recovery=b["system"], recovery_only_logical=["system_ext"])
 
 
-def match(root, child, stock, footers):
+def match(root, child, stock, footers, *, core03=False):
     if root != child or root[0] != TEST or stock[0] != STOCK:
         raise ValueError("unexpected signing identities or conflicting boot metadata")
     if any(keys != EXPECTED for keys in (root[1].keys(), stock[1].keys(), footers.keys())):
         raise ValueError("missing logical partition")
     for name, value in root[1].items():
-        changed = name == "system"
+        changed = name == "system" or (core03 and name == "product")
         if changed != (value != stock[1][name]):
             raise ValueError("unexpected descriptor delta " + name)
         if footers[name] != (TEST if changed else STOCK, {name: value}):
             raise ValueError("wrong signed footer " + name)
 
 
-def audit(base, data):
+def audit(base, data, *, core03=False):
     signed, lp = data/"signed", base/"m14-lp"
     boot = base/"avb-f"
     for name in ("vendor_boot", "recovery", "vbmeta"):
@@ -72,12 +72,13 @@ def audit(base, data):
     if descriptors(tool, lp/"vbmeta_system.img") != stock:
         raise ValueError("stock system metadata mismatch")
     for src in (boot/"vbmeta.img", lp/"vbmeta_system.img"):
-        if avb_inventory(tool, src) != avb_inventory(tool, signed/src.name):
-            raise ValueError("changed rollback fields or non-system descriptors")
-    footers = {n: descriptors(tool, (signed if n == "system" else lp)/(n+".img"))
+        if avb_inventory(tool, src, core03=core03) != avb_inventory(tool, signed/src.name, core03=core03):
+            raise ValueError("changed rollback fields or unrelated descriptors")
+    changed = {"system", "product"} if core03 else {"system"}
+    footers = {n: descriptors(tool, (signed if n in changed else lp)/(n+".img"))
                for n in sorted(EXPECTED)}
     match(descriptors(tool, signed/"vbmeta.img"), descriptors(tool, signed/"vbmeta_system.img"),
-          stock, footers)
+          stock, footers, core03=core03)
     image = tool.ImageHandler(str(signed/"vbmeta.img"), read_only=True)
     _, _, entries, _ = tool.Avb()._parse_image(image)
     boot_parts = ["boot", "init_boot", "vendor_boot", "recovery"]

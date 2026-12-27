@@ -1,8 +1,9 @@
 {
   "objective": "ReCoreUI 9 Ultra \u2014 Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core image assembly",
-  "task": "Private DZI1 six-partition build with DZK6 userspace and framework policy overlay",
+  "task": "Core03 DZI1 product permission adaptation for SDK 37 with Core02 signed system",
   "completed": [
+    "Core03 rebuilt DZI1 product with three explicit denials. EROFS checked, 249 entries matched and Windows independently confirmed the data digest.",
     "Added Core classpath and DEX container validation before test signing. Rechecked the existing Core02 inventory and extracted providers.",
     "Validated Core02 startup references against both stock controls and integrated critical service and SDK-specific APEX checks before private signing.",
     "Integrated normal and recovery AVB route validation in Core packaging and ran it separately against Core02.",
@@ -142,9 +143,10 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "ce407447b0625465079ef52e570f6e876681bbd9",
+  "last_successful_commit": "7870af036adb78d9e0d01d4851fe7410caf88b3e",
   "build": "Development. Core02 raw super and private AVB metadata passed offline readback. Do not flash.",
   "tests": [
+    "179 WSL tests passed including Core03 permission and footer scope tests. Windows lacks symlink privilege for shared VDEX fixture.",
     "175 Linux tests passed. Core02 ART audit matched 62 boot DEX records per ABI, 472 ODEX contexts and seven platform server preopts.",
     "171 WSL tests passed. Core02 SDK 37 classpath audit matched 89 JARs, 123 files inside 31 APEX containers and ten startup definitions.",
     "167 WSL tests passed. Core02 startup scan covered 213 RC files, 229 services and 21 distinct exec_start targets. init_dev_config unresolved.",
@@ -269,7 +271,7 @@
     "D:/recore9-private/core-01/readback.json",
     "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Reconcile Android 17 privileged permission coverage for retained DZI1 product apps in a separate candidate.",
+  "next": "Verify Core03 private signing and six-partition super readback, preserve Core02 control.",
   "avb_trial": {
     "flashable": false,
     "system_fec": true,

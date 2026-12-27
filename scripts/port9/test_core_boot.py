@@ -29,6 +29,21 @@ class BootMetadata(unittest.TestCase):
         with self.assertRaises(ValueError):
             boot.match(self.core, self.core, self.stock, self.parts)
 
+    def test_core03_changes_exactly_system_and_product(self):
+        def check():
+            boot.match(self.core, self.core, self.stock, self.parts, core03=True)
+        with self.assertRaises(ValueError):
+            check()
+        self.core[1]["product"] = b"new"
+        self.parts["product"] = (boot.TEST, {"product": b"new"})
+        check()
+        with self.assertRaises(ValueError):
+            boot.match(self.core, self.core, self.stock, self.parts)
+        self.core[1]["vendor"] = b"new"
+        self.parts["vendor"] = (boot.TEST, {"vendor": b"new"})
+        with self.assertRaises(ValueError):
+            check()
+
     def test_recovery_routes(self):
         normal = "\n".join(f"{n} /{n} erofs ro logical,first_stage_mount,avb=vbmeta_system"
                            for n in sorted(boot.EXPECTED))

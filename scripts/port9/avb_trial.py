@@ -17,13 +17,14 @@ def digest(path):
         return h.hexdigest()
 
 
-def inventory(tool, path):
+def inventory(tool, path, *, core03=False):
     image = tool.ImageHandler(str(path), read_only=True)
     _, header, entries, _ = tool.Avb()._parse_image(image)
     return (header.rollback_index, header.rollback_index_location, header.flags,
             sorted(d.encode() for d in entries
                    if not (isinstance(d, tool.AvbHashtreeDescriptor)
-                           and d.partition_name == "system")))
+                           and (d.partition_name == "system" or
+                                (core03 and d.partition_name == "product")))))
 
 
 def trial(base, out, key, candidate=None, expected_sha=None):

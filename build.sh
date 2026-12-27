@@ -16,6 +16,10 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--core03" ]]; then
+    shift
+    exec bash "$(dirname "$0")/scripts/port9/core03.sh" "$@"
+fi
 if [[ "${1:-}" == "--core-data" ]]; then
     exec bash "$(dirname "$0")/scripts/port9/core_image.sh" "${2:?analysis root}" "${3:?new output}"
 fi
